@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   Brain,
@@ -10,8 +10,10 @@ import {
   LayoutDashboard,
   LineChart,
   Menu,
+  Moon,
   Network,
   Sparkles,
+  Sun,
   Table2,
   Type,
   X,
@@ -68,6 +70,20 @@ function Logo() {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+
+  useEffect(() => {
+    const saved = (localStorage.getItem("nexus-theme") as "light" | "dark") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    setTheme(saved);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("nexus-theme", next);
+    setTheme(next);
+  };
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -115,6 +131,15 @@ export function SiteHeader() {
             <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
             Runs without a key
           </span>
+          <button
+            type="button"
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+            className="btn btn-sm hidden sm:inline-flex"
+            title="Toggle theme"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
           <button
             type="button"
             className="btn btn-sm lg:hidden"
