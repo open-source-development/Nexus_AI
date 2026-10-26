@@ -17,10 +17,25 @@ modules.
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run typecheck
-npm test
-npm run build
+npm run typecheck  # tsc --noEmit
+npm test           # Jest suite (67 tests)
+npm run build      # production build
 ```
+
+> The dev and build scripts pass `--webpack`. Turbopack needs native bindings that some locked-down
+> Windows machines block (`ERR_DLOPEN_FAILED`), so Webpack is used for a build that works
+> everywhere. Nothing in the app depends on the bundler.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [docs/architecture.md](docs/architecture.md) | Layers, data flow, determinism guarantees, trade-offs. |
+| [docs/security.md](docs/security.md) | Trust boundaries, controls, key handling, known limits. |
+| [docs/evaluation.md](docs/evaluation.md) | Retrieval/answer/model metrics and what is not measured. |
+| [docs/testing.md](docs/testing.md) | Test commands, coverage map and deliberate gaps. |
+| [docs/decisions/](docs/decisions) | Architecture decision records (no database, lexical retrieval, Jest). |
+| [SRS-TDD.md](SRS-TDD.md) | Extracted specification the implementation follows. |
 
 ## What is implemented
 
