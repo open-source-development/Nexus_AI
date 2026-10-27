@@ -68,11 +68,66 @@ export const MODULES: NavItem[] = [
     runMode: "browser",
   },
   {
-    href: "/gemini-lab",
-    label: "Gemini Lab",
-    short: "Gemini",
+    href: "/keras-lab",
+    label: "Keras Lab",
+    short: "Keras",
     description:
-      "Server-side generation with an allowlisted task registry, schema validation, quotas and a deterministic fallback.",
+      "High-level neural network API with layers, models, callbacks and reproducibility controls. Deterministic implementations for education.",
+    icon: "Brain",
+    status: "planned",
+    priority: "P2",
+    runMode: "browser",
+  },
+  {
+    href: "/tensorflow-lab",
+    label: "TensorFlow Lab",
+    short: "TF",
+    description:
+      "Tensor operations, autograd basics, computational graphs and GPU-style parallelism concepts in pure TypeScript.",
+    icon: "Network",
+    status: "planned",
+    priority: "P2",
+    runMode: "browser",
+  },
+  {
+    href: "/agentic-ai",
+    label: "Agentic AI",
+    short: "Agents",
+    description:
+      "Planner-executor loops, tool use, memory and reflection. Deterministic agent scaffolding with observable traces.",
+    icon: "Sparkles",
+    status: "experimental",
+    priority: "P1",
+    runMode: "hybrid",
+  },
+  {
+    href: "/langchain-lab",
+    label: "LangChain Lab",
+    short: "LangChain",
+    description:
+      "Chains, retrievers, prompts and memory abstractions. Educational implementations without external dependencies.",
+    icon: "FileSearch",
+    status: "planned",
+    priority: "P2",
+    runMode: "browser",
+  },
+  {
+    href: "/langgraph-lab",
+    label: "LangGraph Lab",
+    short: "LangGraph",
+    description:
+      "Stateful graphs for multi-step workflows, conditional edges and human-in-the-loop checkpoints.",
+    icon: "Network",
+    status: "planned",
+    priority: "P2",
+    runMode: "browser",
+  },
+  {
+    href: "/ai-lab",
+    label: "Use AI",
+    short: "AI",
+    description:
+      "Server-side generation with an allowlisted task registry, schema validation, quotas and a deterministic fallback. Optional provider, clearly labelled.",
     icon: "Sparkles",
     status: "experimental",
     priority: "P1",
@@ -88,6 +143,17 @@ export const MODULES: NavItem[] = [
     status: "experimental",
     priority: "P1",
     runMode: "hybrid",
+  },
+  {
+    href: "/concepts",
+    label: "Concepts",
+    short: "Learn",
+    description:
+      "Plain English explanations of NLP, Keras, TensorFlow, tokenization, attention, agents, LangChain and LangGraph.",
+    icon: "BookOpen",
+    status: "live",
+    priority: "P0",
+    runMode: "server",
   },
   {
     href: "/architecture",
