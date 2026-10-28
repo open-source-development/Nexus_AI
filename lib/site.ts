@@ -74,8 +74,8 @@ export const MODULES: NavItem[] = [
     description:
       "High-level neural network API with layers, models, callbacks and reproducibility controls. Deterministic implementations for education.",
     icon: "Brain",
-    status: "planned",
-    priority: "P2",
+    status: "live",
+    priority: "P1",
     runMode: "browser",
   },
   {
@@ -85,8 +85,8 @@ export const MODULES: NavItem[] = [
     description:
       "Tensor operations, autograd basics, computational graphs and GPU-style parallelism concepts in pure TypeScript.",
     icon: "Network",
-    status: "planned",
-    priority: "P2",
+    status: "live",
+    priority: "P1",
     runMode: "browser",
   },
   {
@@ -96,9 +96,9 @@ export const MODULES: NavItem[] = [
     description:
       "Planner-executor loops, tool use, memory and reflection. Deterministic agent scaffolding with observable traces.",
     icon: "Sparkles",
-    status: "experimental",
+    status: "live",
     priority: "P1",
-    runMode: "hybrid",
+    runMode: "browser",
   },
   {
     href: "/ai-agents",
@@ -107,9 +107,9 @@ export const MODULES: NavItem[] = [
     description:
       "Tool-using agents with observable traces. Plan, call tools, remember context and inspect every step.",
     icon: "Sparkles",
-    status: "experimental",
+    status: "live",
     priority: "P1",
-    runMode: "hybrid",
+    runMode: "browser",
   },
   {
     href: "/langchain-lab",
@@ -118,8 +118,8 @@ export const MODULES: NavItem[] = [
     description:
       "Chains, retrievers, prompts and memory abstractions. Educational implementations without external dependencies.",
     icon: "FileSearch",
-    status: "planned",
-    priority: "P2",
+    status: "live",
+    priority: "P1",
     runMode: "browser",
   },
   {
@@ -129,8 +129,8 @@ export const MODULES: NavItem[] = [
     description:
       "Stateful graphs for multi-step workflows, conditional edges and human-in-the-loop checkpoints.",
     icon: "Network",
-    status: "planned",
-    priority: "P2",
+    status: "live",
+    priority: "P1",
     runMode: "browser",
   },
   {

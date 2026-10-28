@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ModuleHeader } from "@/components/shared/ModuleHeader";
+import { TensorFlowLab } from "@/features/labs/TensorFlowLab";
 
 export const metadata: Metadata = {
   title: "TensorFlow Lab",
@@ -10,24 +11,14 @@ export default function TensorFlowLabPage() {
   return (
     <>
       <ModuleHeader
-        eyebrow="P2 · Planned"
+        eyebrow="P1 · Live"
         title="TensorFlow Lab"
-        description="Tensor operations, autograd basics, computational graphs and GPU-style parallelism concepts in pure TypeScript."
-        status="planned"
-        priority="P2"
+        description="Edit tensors and run elementwise addition, matrix multiplication, ReLU, row-wise softmax and gradients. Shapes and results update as you type."
+        status="live"
+        priority="P1"
         runMode="browser"
       />
-      <div className="shell py-10">
-        <div className="panel p-6">
-          <p className="muted">TensorFlow Lab is planned. Educational implementations of tensors, ops, gradients and graphs.</p>
-          <ul className="mt-4 list-disc pl-5 text-sm text-slate-300 space-y-1">
-            <li>Tensor creation and broadcasting</li>
-            <li>Ops: matmul, conv, softmax</li>
-            <li>Autograd and gradient tape</li>
-            <li>Computational graph visualization</li>
-          </ul>
-        </div>
-      </div>
+      <TensorFlowLab />
     </>
   );
 }
