@@ -285,11 +285,14 @@ html[data-theme="light"] h2,
 html[data-theme="light"] h3,
 html[data-theme="light"] h4 { color: #0f172a !important; }
 
+html[data-theme="light"] .text-slate-50 { color: #0f172a !important; }
 html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
 html[data-theme="light"] .text-slate-400 { color: #64748b !important; }
 html[data-theme="light"] .text-slate-500 { color: #94a3b8 !important; }
 html[data-theme="light"] .text-slate-600 { color: #475569 !important; }
 html[data-theme="light"] .text-slate-700 { color: #334155 !important; }
+html[data-theme="light"] .text-slate-800 { color: #1e293b !important; }
+html[data-theme="light"] .text-slate-900 { color: #0f172a !important; }
 html[data-theme="light"] .muted { color: #64748b !important; }
 html[data-theme="light"] .fine { color: #94a3b8 !important; }
 
