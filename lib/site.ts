@@ -92,9 +92,20 @@ export const MODULES: NavItem[] = [
   {
     href: "/agentic-ai",
     label: "Agentic AI",
-    short: "Agents",
+    short: "Agentic",
     description:
       "Planner-executor loops, tool use, memory and reflection. Deterministic agent scaffolding with observable traces.",
+    icon: "Sparkles",
+    status: "experimental",
+    priority: "P1",
+    runMode: "hybrid",
+  },
+  {
+    href: "/ai-agents",
+    label: "AI Agents",
+    short: "AI Agents",
+    description:
+      "Tool-using agents with observable traces. Plan, call tools, remember context and inspect every step.",
     icon: "Sparkles",
     status: "experimental",
     priority: "P1",
