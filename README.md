@@ -30,35 +30,73 @@ Nexus AI is an **enterprise-grade, open-source AI research laboratory** built fo
 
 ## 📸 Platform Walkthrough
 
+> Nexus AI ships with a **full light and dark theme**, persisted per-browser and respecting `prefers-color-scheme` on first load. Every screenshot below shows both variants side by side.
+
 ### Dashboard — Unified Laboratory Access
 The central command surface showing all 14 modules grouped by capability tier (P0/P1/P2 scope gates).
 
-![Dashboard](public/screenshots/home.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/home-dark.png" alt="Nexus AI Dashboard — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/home-light.png" alt="Nexus AI Dashboard — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ### Architecture — Decision Records & Data Flow
 Living documentation of scope gates, cost policies, security boundaries, and the evidence-backed pipeline from text to cited answer.
 
-![Architecture](public/screenshots/architecture.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/architecture-dark.png" alt="Architecture View — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/architecture-light.png" alt="Architecture View — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ### NLP Playground — Tokenization & Linguistic Analysis
 Interactive tokenizer with BPE/WordPiece visualizations, TF-IDF vectorization, and BM25 scoring—all deterministic and unit-tested.
 
-![NLP Playground](public/screenshots/nlp.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/nlp-dark.png" alt="NLP Playground — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/nlp-light.png" alt="NLP Playground — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ### Data Explorer — CSV Profiling & Statistical Analysis
 Upload datasets for instant schema inference, distribution plots, correlation matrices, and regression diagnostics.
 
-![Data Explorer](public/screenshots/data-explorer.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/data-explorer-dark.png" alt="Data Explorer — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/data-explorer-light.png" alt="Data Explorer — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ### ML Model Studio — Classical ML in the Browser
 Train and evaluate linear regression, logistic regression, k-means, and decision trees with seeded splits, cross-validation, and loss curves.
 
-![ML Model Studio](public/screenshots/ml-studio.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/ml-studio-dark.png" alt="ML Model Studio — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/ml-studio-light.png" alt="ML Model Studio — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ### Agentic AI — Planner-Executor Loops with Observable Traces
 Deterministic agent scaffolding: plan → tool call → observe → reflect. Every step is logged and inspectable in real time.
 
-![Agentic AI](public/screenshots/agentic-ai.png)
+<table>
+<tr><th align="center">🌙 Dark</th><th align="center">☀️ Light</th></tr>
+<tr>
+<td><img src="public/screenshots/agentic-ai-dark.png" alt="Agentic AI — Dark Theme" width="100%"></td>
+<td><img src="public/screenshots/agentic-ai-light.png" alt="Agentic AI — Light Theme" width="100%"></td>
+</tr>
+</table>
 
 ---
 
@@ -108,6 +146,22 @@ Inputs are size-limited, server routes are rate-limited, budgets are enforced, a
 | Answer route body cap | 24 KB |
 | Rate limit | Per-client, configurable |
 | Type safety | `tsc --noEmit` strict mode |
+
+---
+
+## 🎨 Design & Theming
+
+Nexus AI includes a **fully implemented dual-theme system** with zero flash on load:
+
+| Feature | Implementation |
+|---------|----------------|
+| **Light & Dark modes** | Complete CSS custom properties for both palettes |
+| **Persistence** | `localStorage['nexus-theme']` survives refreshes |
+| **System preference** | Respects `prefers-color-scheme` on first visit |
+| **Zero flash** | Inline `<script>` in `<head>` sets `data-theme` before paint |
+| **No CSS-in-JS** | Pure CSS custom properties, zero runtime cost |
+
+The theme switcher lives in the top-right header and updates instantly. All 14 modules support both themes — verified by the side-by-side screenshots above.
 
 ---
 
