@@ -2,9 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * Theme tokens
+ * =============
+ *
+ * Every colour in the app resolves through a semantic role token declared
+ * here. A component says "muted text" or "hairline border"; it never names a
+ * hex value. The dark and light themes differ only in the values assigned to
+ * those roles, which is why no `!important` overrides are needed and why the
+ * two themes stay in sync when new components are added.
+ */
 @layer base {
   :root {
     color-scheme: dark;
+
+    /* Surfaces */
+    --c-page: 5 7 13; /* #05070d */
+    --c-overlay: 5 7 13;
+    --c-surface: 11 16 32; /* #0b1020 */
+    --c-surface-hover: 22 32 58; /* #16203a */
+    --c-surface-active: 31 44 77; /* #1f2c4d */
+    --c-inset: 8 12 22; /* #080c16 */
+    --c-inset-strong: 5 7 13;
+    --c-code: 5 7 13;
+
+    /* Borders */
+    --c-line: 31 44 77;
+    --c-line-strong: 51 65 85;
+    --c-line-soft: 22 32 58;
+
+    /* Text */
+    --c-text-strongest: 248 250 252;
+    --c-text-strong: 226 232 240;
+    --c-text-body: 203 213 225;
+    --c-text-muted: 148 163 184;
+    /* The faint/subtle steps sit above #64748b: on the panel surfaces used in
+       this theme that shade only reaches 3.84:1, which is below the 4.5:1
+       threshold for small text. */
+    --c-text-faint: 124 140 164; /* #7c8ca4 */
+    --c-text-subtle: 124 140 164; /* #7c8ca4 */
+    --c-text-ghost: 82 97 116; /* #526174 — decorative icons, 3:1 */
+
+    /* Brand */
+    --c-accent: 56 232 200; /* #38e8c8 */
+    --c-accent-soft: 125 243 222; /* #7df3de */
+    --c-accent-deep: 14 168 143; /* #0ea88f */
+    --c-on-accent: 5 7 13;
+    --c-on-surface: 255 255 255;
+    --c-violet: 139 123 255; /* #8b7bff */
+    --c-violet-soft: 179 168 255; /* #b3a8ff */
+
+    /* Status */
+    --c-amber: 245 180 67; /* #f5b443 */
+    --c-amber-100: 254 243 199;
+    --c-amber-200: 253 230 138;
+    --c-emerald-100: 209 250 229;
+    --c-emerald-200: 167 243 208;
+    --c-emerald-300: 110 231 183;
+    --c-emerald-400: 52 211 153;
+    --c-rose-100: 255 228 230;
+    --c-rose-300: 253 164 175;
+    --c-rose-400: 251 113 133;
+
+    /* Chart palette.
+       These are full colour values rather than `R G B` triples because SVG
+       presentation attributes (which Recharts uses) need a literal colour:
+       `rgb(var(--c-accent))` is not valid there, but `var(--c-chart-accent)`
+       is. They still flip with the theme. */
+    --c-chart-accent: #38e8c8;
+    --c-chart-accent-soft: #7df3de;
+    --c-chart-violet: #8b7bff;
+    --c-chart-violet-soft: #c7bcff;
+    --c-chart-amber: #f5b443;
+    --c-chart-muted: #94a3b8;
+    --c-chart-label: #e2e8f0;
+    --c-chart-surface: #0b1020;
+    --c-chart-grid: rgba(255, 255, 255, 0.12);
+
+    /* Effects */
+    --c-gradient-mid: 248 250 252;
+    --c-grid-line: rgba(255, 255, 255, 0.045);
+    --c-selection-bg: rgba(56, 232, 200, 0.25);
+    --c-selection-fg: #eafffb;
+    --c-page-glow-a: rgba(56, 232, 200, 0.09);
+    --c-page-glow-b: rgba(139, 123, 255, 0.1);
+    --c-focus-ring: rgba(56, 232, 200, 0.7);
+    --c-focus-offset: rgba(5, 7, 13, 1);
+    --c-shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+      0 20px 50px -30px rgba(0, 0, 0, 0.9);
+    --c-shadow-glow: 0 0 0 1px rgba(56, 232, 200, 0.25),
+      0 12px 40px -12px rgba(56, 232, 200, 0.35);
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+
+    /* Surfaces */
+    --c-page: 248 250 252; /* #f8fafc */
+    --c-overlay: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-surface-hover: 241 245 249; /* #f1f5f9 */
+    --c-surface-active: 224 242 254; /* #e0f2fe */
+    --c-inset: 248 250 252;
+    --c-inset-strong: 241 245 249;
+    --c-code: 241 245 249;
+
+    /* Borders */
+    --c-line: 226 232 240; /* #e2e8f0 */
+    --c-line-strong: 203 213 225; /* #cbd5e1 */
+    --c-line-soft: 241 245 249;
+
+    /* Text — inverted ramp so the same class keeps its emphasis level.
+       The faint/subtle steps are darker than the matching Tailwind slate
+       shades: #64748b only reaches 4.12:1 on the tinted panel backgrounds
+       used in this theme, which is below the 4.5:1 threshold for small text. */
+    --c-text-strongest: 15 23 42; /* #0f172a */
+    --c-text-strong: 30 41 59; /* #1e293b */
+    --c-text-body: 51 65 85; /* #334155 */
+    --c-text-muted: 71 85 105; /* #475569 */
+    --c-text-faint: 91 107 130; /* #5b6b82 */
+    --c-text-subtle: 91 107 130; /* #5b6b82 */
+    --c-text-ghost: 130 145 166; /* #8291a6 — decorative icons, 3:1 */
+
+    /* Brand — deeper blue keeps ≥4.5:1 on white */
+    --c-accent: 3 105 161; /* #0369a1 */
+    --c-accent-soft: 12 74 110; /* #0c4a6e */
+    --c-accent-deep: 12 74 110;
+    --c-on-accent: 255 255 255;
+    --c-on-surface: 15 23 42;
+    --c-violet: 109 40 217; /* #6d28d9 */
+    --c-violet-soft: 91 33 182; /* #5b21b6 */
+
+    /* Status */
+    --c-amber: 180 83 9; /* #b45309 */
+    --c-amber-100: 146 64 14; /* #92400e */
+    --c-amber-200: 180 83 9;
+    --c-emerald-100: 6 78 59; /* #064e3b */
+    --c-emerald-200: 3 98 73; /* #036249 */
+    --c-emerald-300: 3 98 73; /* #036249 */
+    --c-emerald-400: 5 150 105; /* #059669 */
+    --c-rose-100: 136 19 55; /* #881337 */
+    --c-rose-300: 190 18 60; /* #be123c */
+    --c-rose-400: 225 29 72; /* #e11d48 */
+
+    /* Chart palette — darker variants keep ≥3:1 on white. */
+    --c-chart-accent: #0369a1;
+    --c-chart-accent-soft: #0c4a6e;
+    --c-chart-violet: #6d28d9;
+    --c-chart-violet-soft: #5b21b6;
+    --c-chart-amber: #b45309;
+    --c-chart-muted: #64748b;
+    --c-chart-label: #1e293b;
+    --c-chart-surface: #f1f5f9;
+    --c-chart-grid: rgba(15, 23, 42, 0.14);
+
+    /* Effects */
+    --c-gradient-mid: 15 23 42;
+    --c-grid-line: rgba(15, 23, 42, 0.04);
+    --c-selection-bg: rgba(3, 105, 161, 0.18);
+    --c-selection-fg: #0f172a;
+    --c-page-glow-a: rgba(3, 105, 161, 0.07);
+    --c-page-glow-b: rgba(109, 40, 217, 0.06);
+    --c-focus-ring: rgba(3, 105, 161, 0.6);
+    --c-focus-offset: rgba(248, 250, 252, 1);
+    --c-shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.04),
+      0 8px 24px rgba(15, 23, 42, 0.05);
+    --c-shadow-glow: 0 0 0 1px rgba(3, 105, 161, 0.2),
+      0 12px 32px -14px rgba(3, 105, 161, 0.3);
   }
 
   html {
@@ -12,23 +176,28 @@
   }
 
   body {
-    @apply bg-ink-950 text-slate-200 antialiased;
+    @apply bg-ink-950 text-slate-300 antialiased;
     background-image:
-      radial-gradient(900px 500px at 12% -10%, rgba(56, 232, 200, 0.09), transparent 65%),
-      radial-gradient(800px 480px at 92% 0%, rgba(139, 123, 255, 0.1), transparent 60%);
+      radial-gradient(900px 500px at 12% -10%, var(--c-page-glow-a), transparent 65%),
+      radial-gradient(800px 480px at 92% 0%, var(--c-page-glow-b), transparent 60%);
     background-attachment: fixed;
   }
 
   ::selection {
-    background: rgba(56, 232, 200, 0.25);
-    color: #eafffb;
+    background: var(--c-selection-bg);
+    color: var(--c-selection-fg);
   }
 
   *:focus-visible {
-    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-ink-950;
+    @apply outline-none ring-2;
+    --tw-ring-color: var(--c-focus-ring);
+    --tw-ring-offset-color: var(--c-focus-offset);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply text-slate-50;
   }
 }
@@ -39,19 +208,19 @@
   }
 
   .panel {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] shadow-panel backdrop-blur-sm;
+    @apply rounded-2xl border border-line bg-surface shadow-panel backdrop-blur-sm;
   }
 
   .panel-solid {
-    @apply rounded-2xl border border-white/10 bg-ink-900/80;
+    @apply rounded-2xl border border-line bg-surface;
   }
 
   .panel-head {
-    @apply flex flex-wrap items-start justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5;
+    @apply flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-5;
   }
 
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-accent/80;
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-soft;
   }
 
   .panel-title {
@@ -67,15 +236,15 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface text-sm font-medium text-slate-200 transition hover:border-line-strong hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply border-transparent bg-accent text-ink-950 hover:bg-accent-soft hover:shadow-glow;
+    @apply border-transparent bg-accent text-onaccent hover:bg-accent-soft hover:shadow-glow;
   }
 
   .btn-ghost {
-    @apply border-transparent bg-transparent text-slate-300 hover:bg-white/5 hover:text-white;
+    @apply border-transparent bg-transparent text-slate-300 hover:bg-surface-hover hover:text-slate-100;
   }
 
   .btn-sm {
@@ -83,7 +252,7 @@
   }
 
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-ink-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-accent/60;
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-accent/60;
   }
 
   .textarea {
@@ -95,7 +264,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300;
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-hover px-2.5 py-0.5 text-[11px] font-medium text-slate-300;
   }
 
   .chip-accent {
@@ -107,7 +276,7 @@
   }
 
   .stat {
-    @apply rounded-xl border border-white/10 bg-ink-950/40 px-3 py-2.5;
+    @apply rounded-xl border border-line bg-inset px-3 py-2.5;
   }
 
   .stat-label {
@@ -123,27 +292,27 @@
   }
 
   .table th {
-    @apply sticky top-0 z-10 border-b border-white/10 bg-ink-900 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400;
+    @apply sticky top-0 z-10 border-b border-line bg-surface-hover px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-400;
   }
 
   .table td {
-    @apply border-b border-white/5 px-3 py-2 align-top text-slate-300;
+    @apply border-b border-line-soft px-3 py-2 align-top text-slate-300;
   }
 
   .table tbody tr:hover {
-    @apply bg-white/[0.03];
+    @apply bg-surface-hover;
   }
 
   .tab {
-    @apply rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-white/5 hover:text-slate-200;
+    @apply rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-surface-hover hover:text-slate-200;
   }
 
   .tab-active {
-    @apply bg-white/10 text-white;
+    @apply bg-surface-active text-white;
   }
 
   .divider {
-    @apply h-px w-full bg-white/10;
+    @apply h-px w-full bg-line;
   }
 
   .scroll-area {
@@ -179,153 +348,12 @@
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-accent-soft via-white to-violet-soft bg-clip-text text-transparent;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--c-accent-soft)),
+      rgb(var(--c-gradient-mid)),
+      rgb(var(--c-violet-soft))
+    );
   }
-}
-
-/* Light theme overrides */
-html[data-theme="light"] {
-  color-scheme: light;
-}
-
-html[data-theme="light"] body {
-  background: #f8fafc !important;
-  color: #0f172a !important;
-  background-image: none !important;
-}
-
-html[data-theme="light"] header,
-html[data-theme="light"] footer {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* Panels */
-html[data-theme="light"] .panel,
-html[data-theme="light"] .panel-solid {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.04);
-}
-
-/* Buttons */
-html[data-theme="light"] .btn {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-html[data-theme="light"] .btn:hover {
-  background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-}
-html[data-theme="light"] .btn-primary {
-  background: #0ea5e9 !important;
-  color: #ffffff !important;
-  border-color: transparent !important;
-}
-html[data-theme="light"] .btn-primary:hover {
-  background: #0284c7 !important;
-}
-html[data-theme="light"] .btn-ghost {
-  background: transparent !important;
-  color: #334155 !important;
-}
-
-/* Inputs */
-html[data-theme="light"] .input,
-html[data-theme="light"] .textarea {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-html[data-theme="light"] .input::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* Stats, chips */
-html[data-theme="light"] .stat {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
-}
-html[data-theme="light"] .chip {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-  color: #334155 !important;
-}
-
-/* Tables */
-html[data-theme="light"] .table th {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-  color: #475569 !important;
-}
-html[data-theme="light"] .table td {
-  border-color: #f1f5f9 !important;
-  color: #334155 !important;
-}
-html[data-theme="light"] .table tbody tr:hover {
-  background: #f8fafc !important;
-}
-
-/* Common utility overrides */
-html[data-theme="light"] [class*="bg-ink-"] { background-color: #ffffff !important; }
-html[data-theme="light"] .bg-ink-950\/40 { background-color: #f1f5f9 !important; }
-html[data-theme="light"] .bg-ink-950\/50 { background-color: #f1f5f9 !important; }
-html[data-theme="light"] .bg-ink-950\/60 { background-color: #e2e8f0 !important; }
-html[data-theme="light"] .bg-white\/5 { background-color: #f8fafc !important; }
-html[data-theme="light"] .bg-white\/10 { background-color: #f8fafc !important; }
-html[data-theme="light"] .bg-white\/\[0\.03\] { background-color: #ffffff !important; }
-html[data-theme="light"] .bg-white\/\[0\.04\] { background-color: #f8fafc !important; }
-html[data-theme="light"] [class*="bg-white\/"] { background-color: #ffffff !important; }
-
-html[data-theme="light"] .text-slate-200,
-html[data-theme="light"] .text-slate-100,
-html[data-theme="light"] h1,
-html[data-theme="light"] h2,
-html[data-theme="light"] h3,
-html[data-theme="light"] h4 { color: #0f172a !important; }
-
-html[data-theme="light"] .text-slate-50 { color: #0f172a !important; }
-html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
-html[data-theme="light"] .text-slate-400 { color: #64748b !important; }
-html[data-theme="light"] .text-slate-500 { color: #94a3b8 !important; }
-html[data-theme="light"] .text-slate-600 { color: #475569 !important; }
-html[data-theme="light"] .text-slate-700 { color: #334155 !important; }
-html[data-theme="light"] .text-slate-800 { color: #1e293b !important; }
-html[data-theme="light"] .text-slate-900 { color: #0f172a !important; }
-html[data-theme="light"] .muted { color: #64748b !important; }
-html[data-theme="light"] .fine { color: #94a3b8 !important; }
-
-html[data-theme="light"] .text-white { color: #0f172a !important; }
-html[data-theme="light"] .text-white\/80 { color: #0f172a !important; }
-html[data-theme="light"] .text-accent { color: #0284c7 !important; }
-html[data-theme="light"] .text-accent-soft { color: #0369a1 !important; }
-html[data-theme="light"] .text-accent\/70 { color: #0284c7 !important; }
-html[data-theme="light"] .text-violet-soft { color: #5b21b6 !important; }
-html[data-theme="light"] .text-emerald-300 { color: #047857 !important; }
-html[data-theme="light"] .text-emerald-400 { color: #059669 !important; }
-
-html[data-theme="light"] .border-white\/10 { border-color: #e2e8f0 !important; }
-html[data-theme="light"] .border-white\/5 { border-color: #f1f5f9 !important; }
-html[data-theme="light"] .border-white\/20 { border-color: #cbd5e1 !important; }
-
-html[data-theme="light"] .text-white { color: #0f172a !important; }
-html[data-theme="light"] .text-accent-soft { color: #0369a1 !important; }
-html[data-theme="light"] .text-accent\/70 { color: #0284c7 !important; }
-html[data-theme="light"] .bg-accent\/10 { background-color: #e0f2fe !important; }
-html[data-theme="light"] .bg-accent\/15 { background-color: #bae6fd !important; }
-
-/* Navigation active states */
-html[data-theme="light"] nav a.bg-white\/10.text-white { background-color: #e0f2fe !important; color: #0369a1 !important; }
-
-/* Focus rings */
-html[data-theme="light"] *:focus-visible {
-  outline: none !important;
-  box-shadow: 0 0 0 2px rgba(14,165,233,0.5) !important;
-  border-color: rgba(14,165,233,0.6) !important;
-}
-
-/* Scrollbars */
-html[data-theme="light"] .scroll-area::-webkit-scrollbar-thumb {
-  background: rgba(148,163,184,0.4) !important;
 }

@@ -44,14 +44,14 @@ function Toggle({
 }) {
   return (
     <label
-      className="flex cursor-pointer items-start gap-2 rounded-lg border border-white/10 bg-ink-950/40 px-2.5 py-2"
+      className="flex cursor-pointer items-start gap-2 rounded-lg border border-line bg-inset px-2.5 py-2"
       title={hint}
     >
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-3.5 w-3.5 accent-[#38e8c8]"
+        className="mt-0.5 h-3.5 w-3.5 accent-accent"
       />
       <span className="text-xs leading-tight text-slate-300">{label}</span>
     </label>
@@ -74,7 +74,7 @@ function Bars({
           <span className="truncate font-mono text-xs text-slate-300" title={row.label}>
             {row.label}
           </span>
-          <span className="h-1.5 overflow-hidden rounded-full bg-white/5">
+          <span className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
             <span
               className="block h-full rounded-full bg-gradient-to-r from-accent to-violet"
               style={{ width: `${max > 0 ? Math.max(2, (row.value / max) * 100) : 0}%` }}
@@ -236,7 +236,7 @@ export function NlpPlayground() {
               onChange={(v) => setOptions((o) => ({ ...o, foldDiacritics: v }))}
               hint="Normalises café → cafe using NFD decomposition."
             />
-            <label className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-ink-950/40 px-2.5 py-2 sm:col-span-2">
+            <label className="flex items-center justify-between gap-3 rounded-lg border border-line bg-inset px-2.5 py-2 sm:col-span-2">
               <span className="text-xs text-slate-300">Minimum token length</span>
               <input
                 type="number"
@@ -249,7 +249,7 @@ export function NlpPlayground() {
                     minLength: Math.max(1, Math.min(12, Number(e.target.value) || 1)),
                   }))
                 }
-                className="w-16 rounded-md border border-white/10 bg-ink-950 px-2 py-1 text-right font-mono text-xs"
+                className="w-16 rounded-md border border-line bg-inset px-2 py-1 text-right font-mono text-xs"
               />
             </label>
           </div>
@@ -290,7 +290,7 @@ export function NlpPlayground() {
                     {tokens.map((token, i) => (
                       <span
                         key={`${token}-${i}`}
-                        className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
+                        className="rounded-md border border-line bg-surface-hover px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
                       >
                         {token}
                       </span>

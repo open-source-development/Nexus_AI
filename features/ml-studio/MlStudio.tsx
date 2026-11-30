@@ -355,13 +355,13 @@ export function MlStudio() {
                   .map((name) => (
                     <label
                       key={name}
-                      className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-xs text-slate-300 hover:bg-white/5"
+                      className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-xs text-slate-300 hover:bg-surface-hover"
                     >
                       <input
                         type="checkbox"
                         checked={features.includes(name)}
                         onChange={() => toggleFeature(name)}
-                        className="h-3.5 w-3.5 accent-[#38e8c8]"
+                        className="h-3.5 w-3.5 accent-accent"
                       />
                       <span className="font-mono">{name}</span>
                     </label>
@@ -404,7 +404,7 @@ export function MlStudio() {
                   step={5}
                   value={Math.round(testRatio * 100)}
                   onChange={(e) => setTestRatio(Number(e.target.value) / 100)}
-                  className="w-full accent-[#38e8c8]"
+                  className="w-full accent-accent"
                 />
                 <p className="fine">{Math.round(testRatio * 100)}% held out</p>
               </div>
@@ -436,7 +436,7 @@ export function MlStudio() {
                   step={2}
                   value={k}
                   onChange={(e) => setK(Number(e.target.value))}
-                  className="w-full accent-[#38e8c8]"
+                  className="w-full accent-accent"
                 />
               </div>
             ) : (
@@ -474,12 +474,12 @@ export function MlStudio() {
               </div>
             )}
 
-            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-ink-950/40 px-2.5 py-2">
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-inset px-2.5 py-2">
               <input
                 type="checkbox"
                 checked={withCv}
                 onChange={(e) => setWithCv(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#38e8c8]"
+                className="h-3.5 w-3.5 accent-accent"
               />
               <span className="text-xs text-slate-300">Also run 5-fold CV on the training pool</span>
             </label>
@@ -538,22 +538,22 @@ export function MlStudio() {
               <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <div>
                   <p className="fine mb-2">Training loss (MSE sampled over epochs)</p>
-                  <div className="h-52 rounded-xl border border-white/10 bg-ink-950/40 p-2">
+                  <div className="h-52 rounded-xl border border-line bg-inset p-2">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={result.loss.map((value, index) => ({ epoch: index, loss: value }))}>
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                        <XAxis dataKey="epoch" tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
-                        <YAxis tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
+                        <XAxis dataKey="epoch" tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
+                        <YAxis tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
                         <Tooltip
                           contentStyle={{
-                            background: "#0b1020",
+                            background: "var(--c-chart-surface)",
                             border: "1px solid rgba(255,255,255,0.12)",
                             borderRadius: 12,
                             fontSize: 12,
                           }}
                           formatter={(value) => [formatNumber(Number(value), 3), "MSE"]}
                         />
-                        <Line type="monotone" dataKey="loss" stroke="#38e8c8" dot={false} strokeWidth={2} />
+                        <Line type="monotone" dataKey="loss" stroke="var(--c-chart-accent)" dot={false} strokeWidth={2} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -561,7 +561,7 @@ export function MlStudio() {
 
                 <div>
                   <p className="fine mb-2">Coefficients (original feature scale)</p>
-                  <div className="scroll-area max-h-52 rounded-xl border border-white/10">
+                  <div className="scroll-area max-h-52 rounded-xl border border-line">
                     <table className="table">
                       <thead>
                         <tr>
@@ -596,7 +596,7 @@ export function MlStudio() {
 
               <div className="mt-4">
                 <p className="fine mb-2">Sample predictions from the held-out split</p>
-                <div className="scroll-area max-h-60 rounded-xl border border-white/10">
+                <div className="scroll-area max-h-60 rounded-xl border border-line">
                   <table className="table">
                     <thead>
                       <tr>
@@ -659,7 +659,7 @@ export function MlStudio() {
             </MetricGrid>
 
             {liveThreshold ? (
-              <div className="mt-3 rounded-xl border border-white/10 bg-ink-950/40 p-3">
+              <div className="mt-3 rounded-xl border border-line bg-inset p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="threshold" className="text-xs text-slate-300">
                     Decision threshold: <span className="font-mono text-accent-soft">{threshold.toFixed(2)}</span>
@@ -674,7 +674,7 @@ export function MlStudio() {
                   step={0.01}
                   value={threshold}
                   onChange={(e) => setThreshold(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#38e8c8]"
+                  className="mt-2 w-full accent-accent"
                 />
                 <p className="fine mt-1">
                   The default 0.5 cut-off is not automatically the right one. Moving it trades precision
@@ -686,7 +686,7 @@ export function MlStudio() {
             <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div>
                 <p className="fine mb-2">Confusion matrix (rows = actual, columns = predicted)</p>
-                <div className="scroll-area rounded-xl border border-white/10">
+                <div className="scroll-area rounded-xl border border-line">
                   <table className="table">
                     <thead>
                       <tr>
@@ -721,7 +721,7 @@ export function MlStudio() {
                   {result.cm.perClass.map((row) => (
                     <div key={row.label} className="grid grid-cols-[6rem_1fr_auto] items-center gap-2 text-[11px]">
                       <span className="truncate font-mono text-slate-300">{row.label}</span>
-                      <span className="h-1.5 overflow-hidden rounded-full bg-white/5">
+                      <span className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
                         <span
                           className="block h-full rounded-full bg-gradient-to-r from-accent to-violet"
                           style={{ width: `${Math.max(2, row.f1 * 100)}%` }}
@@ -737,22 +737,22 @@ export function MlStudio() {
                 {result.loss.length > 0 ? (
                   <>
                     <p className="fine mb-2">Training loss (binary cross-entropy)</p>
-                    <div className="h-48 rounded-xl border border-white/10 bg-ink-950/40 p-2">
+                    <div className="h-48 rounded-xl border border-line bg-inset p-2">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={result.loss.map((value, index) => ({ epoch: index, loss: value }))}>
                           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                          <XAxis dataKey="epoch" tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
-                          <YAxis tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
+                          <XAxis dataKey="epoch" tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
+                          <YAxis tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
                           <Tooltip
                             contentStyle={{
-                              background: "#0b1020",
+                              background: "var(--c-chart-surface)",
                               border: "1px solid rgba(255,255,255,0.12)",
                               borderRadius: 12,
                               fontSize: 12,
                             }}
                             formatter={(value) => [formatNumber(Number(value), 4), "loss"]}
                           />
-                          <Line type="monotone" dataKey="loss" stroke="#8b7bff" dot={false} strokeWidth={2} />
+                          <Line type="monotone" dataKey="loss" stroke="var(--c-chart-violet)" dot={false} strokeWidth={2} />
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
@@ -768,7 +768,7 @@ export function MlStudio() {
                 {result.coefficients ? (
                   <>
                     <p className="fine mb-2 mt-3">Log-odds coefficients (original scale)</p>
-                    <div className="scroll-area max-h-40 rounded-xl border border-white/10">
+                    <div className="scroll-area max-h-40 rounded-xl border border-line">
                       <table className="table">
                         <thead>
                           <tr>
@@ -806,7 +806,7 @@ export function MlStudio() {
 
             <div className="mt-4">
               <p className="fine mb-2">First 12 held-out predictions</p>
-              <div className="scroll-area max-h-56 rounded-xl border border-white/10">
+              <div className="scroll-area max-h-56 rounded-xl border border-line">
                 <table className="table">
                   <thead>
                     <tr>

@@ -104,7 +104,7 @@ export function LangGraphLab() {
         <Panel eyebrow="Topology" title="Nodes">
           <div className="grid gap-2">
             {NODES.map((node) => (
-              <div key={node.id} className="rounded-lg border border-white/10 bg-ink-950/40 px-3 py-2">
+              <div key={node.id} className="rounded-lg border border-line bg-inset px-3 py-2">
                 <p className="text-xs font-medium text-slate-200">{node.label}</p>
                 <p className="text-[11px] text-slate-500">{node.description}</p>
               </div>
@@ -118,7 +118,7 @@ export function LangGraphLab() {
           {steps.length ? (
             <div className="grid gap-3">
               {steps.map((step, index) => (
-                <div key={`${step.node}-${index}`} className="rounded-xl border border-white/10 bg-ink-950/40 p-3">
+                <div key={`${step.node}-${index}`} className="rounded-xl border border-line bg-inset p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="chip chip-accent">{index + 1}. {step.node}</span>
                     <span className="text-[11px] text-slate-500">{step.note}</span>
@@ -130,7 +130,7 @@ export function LangGraphLab() {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-10 text-center">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface px-4 py-10 text-center">
               <p className="text-sm font-medium text-slate-300">No graph run yet</p>
               <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
                 Run the graph to see the state after each node and the conditional route taken.

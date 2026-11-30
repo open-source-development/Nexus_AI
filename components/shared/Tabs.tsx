@@ -20,7 +20,7 @@ export function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label="View"
-      className={cn("flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-ink-950/50 p-1", className)}
+      className={cn("flex flex-wrap items-center gap-1 rounded-xl border border-line bg-inset p-1", className)}
     >
       {items.map((item) => (
         <button

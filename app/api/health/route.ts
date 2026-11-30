@@ -1,12 +1,9 @@
 import { NextResponse } from "next/server";
-import { getGeminiConfig, isGeminiConfigured } from "@/lib/llm/gemini";
 import { budgetSnapshot } from "@/lib/limits/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const config = getGeminiConfig();
-
   return NextResponse.json(
     {
       status: "ok",
@@ -15,19 +12,21 @@ export async function GET() {
       time: new Date().toISOString(),
       features: {
         deterministicModules: true,
-        geminiConfigured: isGeminiConfigured(),
-        geminiEnabled: config.enabled,
-        ragGeneration: (process.env.NEXUS_ENABLE_RAG_GENERATION ?? "true") !== "false",
+        browserCompute: true,
+        lexicalRetrieval: true,
+        extractiveAnswers: true,
+        citationAudit: true,
       },
       budgets: {
-        providerCallsToday: budgetSnapshot(400).used,
-        providerCallLimit: 400,
-        note: "Per-instance counters. The provider quota is the authoritative ceiling.",
+        requestsToday: budgetSnapshot(400).used,
+        requestLimit: 400,
+        note: "Per-instance counters. Each server instance enforces its own budget.",
       },
       limits: {
-        geminiRequestBodyBytes: 24_000,
+        answerRequestBodyBytes: 24_000,
         maxPassages: 8,
-        requestTimeoutMs: 18_000,
+        retrievalRequestBodyBytes: 120_000,
+        profileRequestBodyBytes: 200_000,
       },
     },
     { headers: { "Cache-Control": "no-store" } },

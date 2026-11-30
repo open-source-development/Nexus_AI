@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { jsonError, readJsonBody, zodDetails } from "@/lib/api/http";
-import { runTask } from "@/lib/llm/run";
+import { groundedAnswer } from "@/lib/retrieval/grounded";
 import { auditCitations } from "@/lib/retrieval/citations";
 import { clientKey, rateLimit, takeDailyBudget } from "@/lib/limits/rate-limit";
-import { isGeminiConfigured } from "@/lib/llm/gemini";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const BODY_LIMIT = 24_000;
+const PER_CLIENT_LIMIT = 10;
+const WINDOW_MS = 60_000;
+const DAILY_BUDGET = 400;
 
 const schema = z.object({
   question: z.string().trim().min(3).max(500),
@@ -23,7 +27,7 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
-  const limit = rateLimit(`rag:${clientKey(request)}`, 10, 60_000);
+  const limit = rateLimit(`rag:${clientKey(request)}`, PER_CLIENT_LIMIT, WINDOW_MS);
   if (!limit.allowed) {
     return NextResponse.json(
       {
@@ -36,7 +40,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await readJsonBody(request, 24_000);
+  const body = await readJsonBody(request, BODY_LIMIT);
   if (!body.ok) return body.response;
 
   const parsed = schema.safeParse(body.data);
@@ -47,33 +51,26 @@ export async function POST(request: Request) {
   const { question, passages } = parsed.data;
   const allowedIds = passages.map((passage) => passage.id);
 
-  if (isGeminiConfigured()) {
-    const budget = takeDailyBudget(400);
-    if (!budget.allowed) {
-      return jsonError(429, "daily_budget_exhausted", "The daily provider budget is exhausted.");
-    }
+  const budget = takeDailyBudget(DAILY_BUDGET);
+  if (!budget.allowed) {
+    return jsonError(429, "daily_budget_exhausted", "The daily request budget is exhausted. Try again later.");
   }
 
-  const result = await runTask({
-    task: "grounded_answer",
-    input: { question, passages },
-  });
-
+  const started = Date.now();
+  const result = groundedAnswer(question, passages);
   const audit = auditCitations(result.text, allowedIds);
 
   return NextResponse.json(
     {
       answer: audit.cleanedText,
-      provider: result.provider,
-      model: result.model,
-      status: result.status,
+      method: "extractive",
+      status: result.abstained ? "abstained" : "success",
       note: result.note,
       citations: audit.valid,
       invalidCitations: audit.invalid,
       citationOk: audit.ok,
-      usage: result.usage,
-      latencyMs: result.latencyMs,
+      latencyMs: Date.now() - started,
     },
-    { headers: { "Cache-Control": "no-store" } },
+    { headers: { "Cache-Control": "no-store", "X-RateLimit-Remaining": String(limit.remaining) } },
   );
 }

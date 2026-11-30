@@ -138,7 +138,7 @@ export function KerasLab() {
                 step={0.001}
                 value={learningRate}
                 onChange={(e) => setLearningRate(Number(e.target.value))}
-                className="accent-[#38e8c8]"
+                className="accent-accent"
               />
             </label>
 
@@ -151,7 +151,7 @@ export function KerasLab() {
                 step={50}
                 value={epochs}
                 onChange={(e) => setEpochs(Number(e.target.value))}
-                className="accent-[#38e8c8]"
+                className="accent-accent"
               />
             </label>
 
@@ -164,7 +164,7 @@ export function KerasLab() {
                 step={0.01}
                 value={noise}
                 onChange={(e) => setNoise(Number(e.target.value))}
-                className="accent-[#38e8c8]"
+                className="accent-accent"
               />
             </label>
 
@@ -199,20 +199,20 @@ export function KerasLab() {
                 <Metric label="Epochs" value={formatNumber(epochs)} />
               </MetricGrid>
 
-              <div className="h-64 rounded-xl border border-white/10 bg-ink-950/40 p-2">
+              <div className="h-64 rounded-xl border border-line bg-inset p-2">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={result.history}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                    <XAxis dataKey="epoch" tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
-                    <YAxis tick={{ fill: "#94a3b8", fontSize: 10 }} stroke="rgba(255,255,255,0.12)" />
+                    <XAxis dataKey="epoch" tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
+                    <YAxis tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }} stroke="var(--c-chart-grid)" />
                     <Tooltip />
-                    <Line type="monotone" dataKey="loss" stroke="#38e8c8" dot={false} strokeWidth={2} />
+                    <Line type="monotone" dataKey="loss" stroke="var(--c-chart-accent)" dot={false} strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-10 text-center">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface px-4 py-10 text-center">
               <p className="text-sm font-medium text-slate-300">No model trained yet</p>
               <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
                 Choose a configuration and press “Compile & fit”. The loss curve is computed from the same seeded

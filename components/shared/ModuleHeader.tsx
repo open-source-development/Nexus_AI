@@ -28,7 +28,7 @@ export function ModuleHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="animate-fade-up border-b border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent">
+    <header className="animate-fade-up border-b border-line bg-gradient-to-b from-surface-hover to-transparent">
       <div className="shell py-8 sm:py-10">
         <Link
           href="/"
@@ -70,7 +70,7 @@ export function NextModule({ href, label }: { href: string; label: string }) {
     <div className="shell pb-4">
       <Link
         href={href}
-        className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm transition hover:border-accent/30 hover:bg-accent/[0.05]"
+        className="group flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 text-sm transition hover:border-accent/30 hover:bg-accent/[0.05]"
       >
         <span className="text-slate-400">Next module</span>
         <span className="flex items-center gap-2 font-medium text-slate-100">

@@ -10,7 +10,14 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+# Only the local experiment scripts need the scientific stack. The package
+# itself and its test suite run on the standard library alone.
 science = ["numpy>=1.26", "scikit-learn>=1.3"]
 
 [tool.setuptools]
 packages = ["nexus_ai"]
+
+[tool.pytest.ini_options]
+# The suite is written against unittest, so pytest can collect it but is not
+# required. `python -m unittest discover -s tests` is the canonical command.
+python_files = ["test_*.py"]

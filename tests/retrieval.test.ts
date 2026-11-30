@@ -2,6 +2,7 @@ import { describe, expect, it } from "@jest/globals";
 import { chunkDocument } from "@/lib/retrieval/chunk";
 import { buildIndex, retrieve, searchBm25 } from "@/lib/retrieval/bm25";
 import { auditCitations } from "@/lib/retrieval/citations";
+import { groundedAnswer } from "@/lib/retrieval/grounded";
 
 const paragraphs = Array.from(
   { length: 12 },
@@ -32,7 +33,7 @@ describe("BM25 retrieval", () => {
   const docs = [
     { id: "a", title: "Retrieval", text: "BM25 ranks passages using term frequency saturation and document length normalisation." },
     { id: "b", title: "Scaling", text: "The feature scaler is fitted on the training split to prevent leakage into the test split." },
-    { id: "c", title: "Keys", text: "The Gemini API key is stored server-side and never exposed to the browser bundle." },
+    { id: "c", title: "Budget", text: "Server routes apply a request budget and per-client rate limits before doing any work." },
   ];
 
   const chunks = docs.flatMap((doc) => chunkDocument(doc.id, doc.title, doc.text, { size: 400, overlap: 0 }));
@@ -48,7 +49,7 @@ describe("BM25 retrieval", () => {
   });
 
   it("exposes matched terms for the UI", () => {
-    const results = retrieve(index, "api key server", 2, "hybrid");
+    const results = retrieve(index, "request budget limits", 2, "hybrid");
     expect(results[0].chunk.docId).toBe("c");
     expect(results[0].matchedTerms.length).toBeGreaterThan(0);
   });
@@ -80,5 +81,32 @@ describe("citation audit", () => {
     const audit = auditCitations("No citations here.", ["S1"]);
     expect(audit.cited).toEqual([]);
     expect(audit.ok).toBe(true);
+  });
+});
+
+describe("grounded extractive answer", () => {
+  const passages = [
+    { id: "S1", text: "BM25 ranks passages using term frequency saturation and document length normalisation." },
+    { id: "S2", text: "The feature scaler is fitted on the training split to prevent leakage into the test split." },
+  ];
+
+  it("extracts a sentence and cites its passage", () => {
+    const result = groundedAnswer("How does BM25 rank passages?", passages);
+    expect(result.abstained).toBe(false);
+    expect(result.text).toContain("[S1]");
+    expect(result.text).toContain("BM25");
+  });
+
+  it("produces citations that pass the citation audit", () => {
+    const result = groundedAnswer("How is leakage prevented?", passages);
+    const audit = auditCitations(result.text, passages.map((passage) => passage.id));
+    expect(audit.ok).toBe(true);
+    expect(audit.invalid).toEqual([]);
+  });
+
+  it("abstains when no passage shares vocabulary with the question", () => {
+    const result = groundedAnswer("What is the boiling point of mercury?", passages);
+    expect(result.abstained).toBe(true);
+    expect(result.text).not.toContain("[S1]");
   });
 });

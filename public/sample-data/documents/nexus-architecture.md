@@ -6,20 +6,19 @@ App Router application written in TypeScript. Deterministic computation — toke
 TF-IDF, CSV profiling, regression, neural networks and attention — runs in the browser so
 that visitors can inspect intermediate values without server capacity being involved.
 
-The optional generative layer is isolated behind a server-side route. The browser never
-receives a provider key. A route handler validates the request against a fixed task
-registry, applies per-client rate limits and a daily budget, calls the provider with
-bounded input and output, and maps failures to explainable states. If the provider is
-missing, throttled or unavailable, the handler returns a deterministic fallback that is
-labelled as such.
+Server routes are limited to bounded operations that genuinely need one: schema validation,
+CSV profiling, lexical retrieval and an extractive answer step that audits its own citations.
+Each route caps its request body, applies per-client rate limits and a daily budget, and maps
+failures to explicit, explainable states. There is no external model provider in the request
+path, so there is no key to manage and no quota to exhaust.
 
 ## Modules and priorities
 
-The first release (P0) contains the portfolio dashboard, the NLP playground and the data
-explorer. The portfolio MVP (P1) adds the ML model studio, the deep learning lab, the
-transformer lab, the optional Gemini lab and the RAG studio. Advanced research work (P2)
-covers dense and hybrid retrieval, reranking, knowledge graphs and constrained agents. P2
-work does not begin until P0 and P1 are stable.
+The first release (P0) contains the portfolio dashboard, the NLP playground, the data
+explorer and the reference pages. The portfolio MVP (P1) adds the ML model studio, the deep
+learning lab, the Keras and TensorFlow labs, the transformer lab, the agentic labs and the
+RAG studio. Advanced research work (P2) covers dense and hybrid retrieval, reranking,
+knowledge graphs and constrained agents. P2 work does not begin until P0 and P1 are stable.
 
 ## Determinism and reproducibility
 
@@ -40,4 +39,4 @@ document collections.
 
 The public site is a Next.js application deployed on Vercel's Hobby plan. Heavy training
 and Python experiments run locally, and their results are exported as artifacts. The
-public site must remain useful without a GPU, without a database and without an API key.
+public site must remain useful without a GPU and without a database.

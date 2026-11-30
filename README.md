@@ -18,7 +18,7 @@ modules.
 npm install
 npm run dev        # http://localhost:3000
 npm run typecheck  # tsc --noEmit
-npm test           # Jest suite (67 tests)
+npm test           # Jest suite
 npm run build      # production build
 ```
 
@@ -31,10 +31,10 @@ npm run build      # production build
 | Document | Purpose |
 | --- | --- |
 | [docs/architecture.md](docs/architecture.md) | Layers, data flow, determinism guarantees, trade-offs. |
-| [docs/security.md](docs/security.md) | Trust boundaries, controls, key handling, known limits. |
+| [docs/security.md](docs/security.md) | Trust boundaries, controls, known limits. |
 | [docs/evaluation.md](docs/evaluation.md) | Retrieval/answer/model metrics and what is not measured. |
 | [docs/testing.md](docs/testing.md) | Test commands, coverage map and deliberate gaps. |
-| [docs/decisions/](docs/decisions) | Architecture decision records (no database, lexical retrieval, Jest). |
+| [docs/decisions/](docs/decisions) | Architecture decision records (no database, lexical retrieval, Jest, no provider layer). |
 | [SRS-TDD.md](SRS-TDD.md) | Extracted specification the implementation follows. |
 
 ## What is implemented
@@ -47,22 +47,23 @@ npm run build      # production build
 | ML Model Studio | `app/ml-studio/`, `features/ml-studio/` | live |
 | Deep Learning Lab | `app/deep-learning/`, `features/deep-learning/` | live |
 | Transformer Lab | `app/transformer-lab/`, `features/transformer-lab/` | live |
-| Gemini Lab | `app/gemini-lab/`, `features/gemini-lab/`, `app/api/gemini/` | experimental |
+| Keras Lab | `app/keras-lab/`, `features/labs/KerasLab.tsx` | live |
+| TensorFlow Lab | `app/tensorflow-lab/`, `features/labs/TensorFlowLab.tsx` | live |
+| Agentic AI | `app/agentic-ai/`, `features/labs/AgentLab.tsx` | live |
+| AI Agents | `app/ai-agents/`, `features/labs/AgentLab.tsx` | live |
+| LangChain Lab | `app/langchain-lab/`, `features/labs/LangChainLab.tsx` | live |
+| LangGraph Lab | `app/langgraph-lab/`, `features/labs/LangGraphLab.tsx` | live |
 | RAG Studio | `app/rag-studio/`, `features/rag-studio/`, `app/api/rag/` | experimental |
 
-## Optional generative layer
+## No API key required
 
-Copy `.env.example` to `.env.local` and add a Gemini key from Google AI Studio:
+There is no third-party model provider in the request path, so there is no API key to
+configure, store, leak or rotate. `.env.example` contains only two optional settings: the
+absolute origin used for `sitemap.xml` and an optional allowed browser origin.
 
-```
-GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
-NEXUS_ENABLE_GEMINI=true
-NEXUS_ENABLE_RAG_GENERATION=true
-```
-
-Without a key every deterministic module still works; generation tasks return a labelled
-fallback.
+The heavy computation — tokenisation, TF-IDF, CSV profiling, regression, neural networks,
+attention and lexical retrieval — runs in the visitor's browser. The server routes are limited
+to bounded, validated operations, and every answer cites the passage it was extracted from.
 
 ## Deployment
 
@@ -81,7 +82,7 @@ and no capacity claims are made.
 app/            pages and route handlers
 components/     shared layout + UI primitives
 features/       one module per interactive feature
-lib/            deterministic engines, llm, limits, api helpers
+lib/            deterministic engines, limits, api helpers
 public/sample-data/  synthetic datasets and demo documents
 python/         local experiment package
 docs/           architecture, security, evaluation, decisions
@@ -93,6 +94,12 @@ scripts/        deterministic generation utilities
 
 ```bash
 cd python
-pip install -r requirements.txt
 python -m unittest discover -s tests
+```
+
+The scientific stack (`numpy`, `scikit-learn`) is optional and only needed for the local
+experiment scripts:
+
+```bash
+pip install -r requirements.txt
 ```

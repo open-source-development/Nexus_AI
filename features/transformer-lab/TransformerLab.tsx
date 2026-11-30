@@ -125,12 +125,12 @@ export function TransformerLab() {
               </p>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-white/10 bg-ink-950/40 px-2.5 py-2">
+            <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-line bg-inset px-2.5 py-2">
               <input
                 type="checkbox"
                 checked={causal}
                 onChange={(e) => setCausal(e.target.checked)}
-                className="mt-0.5 h-3.5 w-3.5 accent-[#38e8c8]"
+                className="mt-0.5 h-3.5 w-3.5 accent-accent"
               />
               <span className="text-xs leading-tight text-slate-300">
                 Causal mask — a token may only attend to itself and earlier tokens
@@ -169,7 +169,7 @@ export function TransformerLab() {
                   "rounded-lg border px-2 py-1 text-left transition",
                   queryIndex === index
                     ? "border-accent/50 bg-accent/10 text-accent-soft"
-                    : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/20",
+                    : "border-line bg-surface-hover text-slate-300 hover:border-line-strong",
                 )}
                 title={result.embeddings[index]?.slice(0, 6).map((v) => formatNumber(v, 2)).join(", ")}
               >
@@ -188,7 +188,7 @@ export function TransformerLab() {
           eyebrow="Attention"
           title="Scaled dot-product weights"
           actions={
-            <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-ink-950/50 p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-line bg-inset p-1">
               {Array.from({ length: heads }, (_, index) => (
                 <button
                   key={index}
@@ -291,7 +291,7 @@ export function TransformerLab() {
                         <span className="truncate font-mono text-[11px] text-slate-300" title={entry.token}>
                           {entry.token}
                         </span>
-                        <span className="h-1.5 overflow-hidden rounded-full bg-white/5">
+                        <span className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
                           <span
                             className="block h-full rounded-full bg-gradient-to-r from-accent to-violet"
                             style={{ width: `${Math.max(2, entry.weight * 100)}%` }}
@@ -308,13 +308,13 @@ export function TransformerLab() {
 
               <div className="mt-4 grid gap-3 md:grid-cols-3">
                 {(["queries", "keys", "values"] as const).map((kind) => (
-                  <div key={kind} className="rounded-xl border border-white/10 bg-ink-950/40 p-2.5">
+                  <div key={kind} className="rounded-xl border border-line bg-inset p-2.5">
                     <p className="text-[11px] uppercase tracking-wide text-slate-500">
                       {kind === "queries" ? "Q" : kind === "keys" ? "K" : "V"} · token {queryIndex}
                     </p>
                     <div className="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
                       {(result[kind][queryIndex] ?? []).slice(0, 8).map((value, index) => (
-                        <span key={index} className="rounded bg-white/5 px-1.5 py-0.5 text-slate-300">
+                        <span key={index} className="rounded bg-surface-hover px-1.5 py-0.5 text-slate-300">
                           {formatNumber(value, 2)}
                         </span>
                       ))}

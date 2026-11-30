@@ -5,7 +5,7 @@
  * scaled, so this counter is per instance, not global. It raises the cost of
  * casual abuse and demonstrates the control; a production deployment would
  * need a shared store (Redis/KV) if the endpoint were public and expensive.
- * The provider-side quota remains the hard ceiling.
+ * The daily budget is the hard ceiling for a single instance.
  */
 
 type Bucket = { hits: number[] };

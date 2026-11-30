@@ -3,7 +3,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Cpu,
-  KeyRound,
+  Database,
   Lock,
   Repeat2,
   ShieldCheck,
@@ -30,14 +30,14 @@ const GATES = [
   {
     id: "P1",
     title: "Complete portfolio MVP",
-    items: ["ML Model Studio", "Deep Learning Lab", "Transformer Lab", "Gemini Lab", "RAG Studio with citations"],
+    items: ["ML Model Studio", "Deep Learning Lab", "Transformer Lab", "Agent and chain labs", "RAG Studio with citations"],
     tone: "border-violet/30 bg-violet/[0.06]",
   },
   {
     id: "P2",
     title: "Advanced research extensions",
     items: ["Dense + hybrid retrieval", "Reranking", "Knowledge graphs", "Constrained agents", "Monitoring"],
-    tone: "border-white/10 bg-white/[0.02]",
+    tone: "border-line bg-surface",
   },
 ];
 
@@ -45,7 +45,7 @@ const EVIDENCE = [
   {
     icon: TestTube2,
     title: "Deterministic tests",
-    body: "Tokenisation, TF-IDF, CSV parsing, statistics, BM25, metrics and citation auditing are covered by a Vitest suite.",
+    body: "Tokenisation, TF-IDF, CSV parsing, statistics, BM25, metrics and citation auditing are covered by a Jest suite.",
   },
   {
     icon: Repeat2,
@@ -53,21 +53,21 @@ const EVIDENCE = [
     body: "Seeds are explicit. The scaler is fitted on training rows only, and cross-validation never touches the hold-out set.",
   },
   {
-    icon: KeyRound,
-    title: "Server-only credentials",
-    body: "The provider key exists only in the route handler. There is no NEXT_PUBLIC_ variant and no key in the client bundle.",
+    icon: Database,
+    title: "No database",
+    body: "Version one keeps state in the browser and in the repository. There is no account system, no server-side store and no migration to run.",
   },
   {
     icon: ShieldCheck,
     title: "Bounded endpoints",
-    body: "Schema validation, body caps, per-client rate limits, a daily budget and an 18-second provider timeout.",
+    body: "Schema validation, body caps, per-client rate limits and a daily budget are enforced before any work starts.",
   },
 ];
 
 export default function DashboardPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-white/10">
+      <section className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
@@ -91,7 +91,7 @@ export default function DashboardPage() {
               </span>
               <span className="chip">
                 <Lock className="h-3 w-3" aria-hidden />
-                No key required
+                Server code never trusted by the client
               </span>
               <span className="chip">Next.js · TypeScript · Tailwind</span>
             </div>
@@ -104,7 +104,8 @@ export default function DashboardPage() {
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-[17px]">
               NEXUS AI is a modular platform where the internals are visible: tokens, TF-IDF weights,
               CSV statistics, regression coefficients, backpropagation, attention heatmaps and retrieved
-              evidence. Generative output is optional, labelled and never the source of truth.
+              evidence. Every number is computed in front of you, and every answer cites the passage it
+              came from.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -121,8 +122,8 @@ export default function DashboardPage() {
             </div>
 
             <div className="mt-10 grid max-w-3xl grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <Metric label="Interactive modules" value="8" tone="accent" />
-              <Metric label="Runs without a key" value="100%" />
+              <Metric label="Interactive modules" value={MODULES.length} tone="accent" />
+              <Metric label="Runs in the browser" value="100%" />
               <Metric label="Database required" value="None" />
               <Metric label="Heavy training on request path" value="No" />
             </div>
@@ -153,10 +154,10 @@ export default function DashboardPage() {
               <Link
                 key={module.href}
                 href={module.href}
-                className="panel group flex flex-col p-4 transition hover:border-accent/30 hover:bg-white/[0.05]"
+                className="panel group flex flex-col p-4 transition hover:border-accent/30 hover:bg-surface-hover"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-accent-soft">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface-hover text-accent-soft">
                     <ModuleIcon name={module.icon} className="h-4 w-4" />
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -189,7 +190,7 @@ export default function DashboardPage() {
             {PILLARS.map((pillar, index) => (
               <div key={pillar.title} className="panel p-4">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-accent/70">0{index + 1}</span>
+                  <span className="font-mono text-[11px] text-accent">0{index + 1}</span>
                   <h3 className="text-sm font-semibold text-slate-100">{pillar.title}</h3>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{pillar.body}</p>
@@ -202,13 +203,13 @@ export default function DashboardPage() {
           <Panel eyebrow="Data flow" title="From text to evidence-linked answer">
             <div id="pipeline" className="grid gap-2 text-xs md:grid-cols-4">
               {[
-                { step: "01", title: "Deterministic analysis", body: "Tokenise, normalise, count, vectorise. No provider, fully inspectable." },
+                { step: "01", title: "Deterministic analysis", body: "Tokenise, normalise, count, vectorise. Fully inspectable, no hidden service." },
                 { step: "02", title: "Modelling", body: "Seeded splits, scaled features, metrics and loss curves computed in-browser." },
                 { step: "03", title: "Retrieval", body: "Chunk with offsets, score with BM25 + TF-IDF, report evidence rather than confidence theatre." },
-                { step: "04", title: "Optional synthesis", body: "Server-side provider writes from retrieved context; citations are validated in code." },
+                { step: "04", title: "Cited answer", body: "Sentences are extracted from the retrieved passages and every citation id is validated in code." },
               ].map((item, index) => (
-                <div key={item.step} className="relative rounded-xl border border-white/10 bg-ink-950/40 p-3">
-                  <span className="font-mono text-[10px] text-accent/70">{item.step}</span>
+                <div key={item.step} className="relative rounded-xl border border-line bg-inset p-3">
+                  <span className="font-mono text-[10px] text-accent">{item.step}</span>
                   <p className="mt-0.5 text-sm font-medium text-slate-100">{item.title}</p>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{item.body}</p>
                   {index < 3 ? (
@@ -220,10 +221,10 @@ export default function DashboardPage() {
                 </div>
               ))}
             </div>
-            <Callout tone="info" className="mt-3" title="Graceful degradation is a feature">
-              Remove <code className="font-mono text-xs">GEMINI_API_KEY</code> and every deterministic
-              module keeps working. Generative tasks return a labelled fallback. The site is never a blank
-              page because a third party is down.
+            <Callout tone="info" className="mt-3" title="The site is never a blank page">
+              Nothing in this laboratory depends on a third-party service being reachable. The browser
+              computes the heavy work, the server routes validate and bound their inputs, and a failure
+              is reported as a failure rather than hidden behind a plausible-looking answer.
             </Callout>
           </Panel>
         </section>
@@ -291,10 +292,10 @@ export default function DashboardPage() {
         </Callout>
 
         <MetricGrid cols={4}>
-          <Metric label="Unit tests" value="Vitest" hint="run npm test" />
+          <Metric label="Unit tests" value="Jest" hint="run npm test" />
           <Metric label="Type safety" value="strict" hint="tsc --noEmit" />
-          <Metric label="Provider timeout" value="18s" hint="no retry storm" />
-          <Metric label="Request cap" value="24 KB" hint="gemini routes" />
+          <Metric label="Request budget" value="400/day" hint="per instance" />
+          <Metric label="Request cap" value="24 KB" hint="answer route" />
         </MetricGrid>
       </div>
     </>

@@ -16,9 +16,10 @@ because a retriever that returns many irrelevant passages makes citation validat
 
 ## Answer quality
 
-Grounding is checked in application code: every citation displayed must map to a retrieved
-chunk id. A generated sentence with no citation is a warning sign, not proof of a
-hallucination, and a citation is not proof of correctness either — a reviewer still has to
+The answer step is extractive: sentences are copied from the retrieved passages and each one
+carries the id of the passage it came from. Grounding is then checked in application code —
+every citation displayed must map to a retrieved chunk id. A sentence with no citation is a
+warning sign, and a citation is not proof of correctness either, so a reviewer still has to
 read the passage. The evaluation set contains answerable questions, multi-hop questions,
 ambiguous questions, questions with conflicting passages and questions that are simply
 unanswerable. Abstention on unanswerable questions is scored as a success, not a failure.
@@ -33,4 +34,5 @@ saved configuration and the recorded seed.
 ## What is not measured
 
 No claim is made about production traffic capacity, latency at scale or cost per user. Those
-require load testing against a deployed preview and inspection of provider usage dashboards.
+require load testing against a deployed preview and inspection of the platform's own usage
+dashboards.

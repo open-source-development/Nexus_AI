@@ -20,7 +20,7 @@ export default function TransformerLabPage() {
         runMode="browser"
       />
       <TransformerLab />
-      <NextModule href="/gemini-lab" label="Gemini Lab" />
+      <NextModule href="/keras-lab" label="Keras Lab" />
     </>
   );
 }

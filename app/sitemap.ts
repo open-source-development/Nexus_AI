@@ -1,25 +1,29 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { MODULES } from "@/lib/site";
 
 const BASE_URL = process.env.NEXUS_BASE_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
 
+/**
+ * The sitemap is generated from the module registry so it cannot drift out of
+ * sync with the routes that actually exist. Priority follows the module's
+ * own release priority.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: "", priority: 1, changeFrequency: "weekly" as const },
-    { path: "/nlp", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/data-explorer", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/ml-studio", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/deep-learning", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/transformer-lab", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/gemini-lab", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/rag-studio", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/architecture", priority: 0.6, changeFrequency: "monthly" as const },
+  const home: MetadataRoute.Sitemap = [
+    {
+      url: BASE_URL,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
   ];
 
-  return routes.map((route) => ({
-    url: `${BASE_URL}${route.path}`,
+  const modules: MetadataRoute.Sitemap = MODULES.map((module) => ({
+    url: `${BASE_URL}${module.href}`,
     lastModified: new Date(),
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+    changeFrequency: "monthly",
+    priority: module.priority === "P0" ? 0.9 : module.priority === "P1" ? 0.8 : 0.6,
   }));
+
+  return [...home, ...modules];
 }

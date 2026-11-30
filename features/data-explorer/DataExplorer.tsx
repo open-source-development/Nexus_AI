@@ -51,7 +51,7 @@ const MAX_FILE_BYTES = 1_000_000;
 
 const TYPE_TONE: Record<string, string> = {
   number: "border-accent/30 bg-accent/10 text-accent-soft",
-  string: "border-white/10 bg-white/5 text-slate-300",
+  string: "border-line bg-surface-hover text-slate-300",
   boolean: "border-violet/30 bg-violet/10 text-violet-soft",
   date: "border-amber/30 bg-amber/10 text-amber-200",
 };
@@ -299,7 +299,7 @@ export function DataExplorer() {
 
         {tab === "table" && parsed.headers.length > 0 ? (
           <TabPanel>
-            <div className="scroll-area max-h-[32rem] rounded-xl border border-white/10">
+            <div className="scroll-area max-h-[32rem] rounded-xl border border-line">
               <table className="table">
                 <thead>
                   <tr>
@@ -382,7 +382,7 @@ export function DataExplorer() {
           <TabPanel>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {profile.columns.map((column) => (
-                <div key={column.name} className="rounded-xl border border-white/10 bg-ink-950/40 p-3">
+                <div key={column.name} className="rounded-xl border border-line bg-inset p-3">
                   <div className="flex items-start justify-between gap-2">
                     <p className="truncate font-mono text-sm text-slate-100" title={column.name}>
                       {column.name}
@@ -405,7 +405,7 @@ export function DataExplorer() {
                   </dl>
 
                   {column.numeric ? (
-                    <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 border-t border-white/5 pt-2 text-[11px]">
+                    <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 border-t border-line-soft pt-2 text-[11px]">
                       <span className="text-slate-500">mean</span>
                       <span className="text-right font-mono text-slate-300">
                         {formatNumber(column.numeric.mean, 2)}
@@ -424,7 +424,7 @@ export function DataExplorer() {
                       </span>
                     </div>
                   ) : (
-                    <div className="mt-2 border-t border-white/5 pt-2">
+                    <div className="mt-2 border-t border-line-soft pt-2">
                       {column.topValues?.slice(0, 4).map((entry) => (
                         <div key={entry.value} className="flex justify-between gap-2 text-[11px]">
                           <span className="truncate text-slate-400" title={entry.value}>
@@ -472,22 +472,22 @@ export function DataExplorer() {
                   ) : null}
                 </div>
 
-                <div className="h-[22rem] w-full rounded-xl border border-white/10 bg-ink-950/40 p-3">
+                <div className="h-[22rem] w-full rounded-xl border border-line bg-inset p-3">
                   {selectedDist?.numeric ? (
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={selectedDist.numeric.bins.map((bin, i) => ({
                           label: `${formatNumber(bin.start, 1)}–${formatNumber(bin.end, 1)}`,
                           count: bin.count,
-                          fill: i % 2 === 0 ? "#38e8c8" : "#8b7bff",
+                          fill: i % 2 === 0 ? "var(--c-chart-accent)" : "var(--c-chart-violet)",
                         }))}
                         margin={{ top: 8, right: 12, bottom: 24, left: 0 }}
                       >
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                         <XAxis
                           dataKey="label"
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                           interval={0}
                           angle={-20}
                           textAnchor="end"
@@ -495,21 +495,21 @@ export function DataExplorer() {
                         />
                         <YAxis
                           allowDecimals={false}
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                         />
                         <Tooltip
                           contentStyle={{
-                            background: "#0b1020",
+                            background: "var(--c-chart-surface)",
                             border: "1px solid rgba(255,255,255,0.12)",
                             borderRadius: 12,
                             fontSize: 12,
                           }}
-                          labelStyle={{ color: "#e2e8f0" }}
+                          labelStyle={{ color: "var(--c-chart-label)" }}
                         />
                         <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                           {selectedDist.numeric.bins.map((_, i) => (
-                            <Cell key={i} fill={i % 2 === 0 ? "#38e8c8" : "#8b7bff"} />
+                            <Cell key={i} fill={i % 2 === 0 ? "var(--c-chart-accent)" : "var(--c-chart-violet)"} />
                           ))}
                         </Bar>
                       </BarChart>
@@ -526,8 +526,8 @@ export function DataExplorer() {
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                         <XAxis
                           dataKey="label"
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                           interval={0}
                           angle={-25}
                           textAnchor="end"
@@ -535,18 +535,18 @@ export function DataExplorer() {
                         />
                         <YAxis
                           allowDecimals={false}
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                         />
                         <Tooltip
                           contentStyle={{
-                            background: "#0b1020",
+                            background: "var(--c-chart-surface)",
                             border: "1px solid rgba(255,255,255,0.12)",
                             borderRadius: 12,
                             fontSize: 12,
                           }}
                         />
-                        <Bar dataKey="count" fill="#38e8c8" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" fill="var(--c-chart-accent)" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   )}
@@ -573,7 +573,7 @@ export function DataExplorer() {
                 return (
                   <div key={column.name} className="grid grid-cols-[minmax(0,12rem)_1fr_4rem] items-center gap-3">
                     <span className="truncate font-mono text-xs text-slate-300">{column.name}</span>
-                    <span className="h-2 overflow-hidden rounded-full bg-white/5">
+                    <span className="h-2 overflow-hidden rounded-full bg-surface-hover">
                       <span
                         className={cn(
                           "block h-full rounded-full",

@@ -167,7 +167,7 @@ export function DeepLearningLab() {
                   setSamples(Number(e.target.value));
                   setResult(null);
                 }}
-                className="w-full accent-[#38e8c8]"
+                className="w-full accent-accent"
               />
             </label>
 
@@ -183,7 +183,7 @@ export function DeepLearningLab() {
                   setNoise(Number(e.target.value));
                   setResult(null);
                 }}
-                className="w-full accent-[#38e8c8]"
+                className="w-full accent-accent"
               />
             </label>
 
@@ -326,30 +326,30 @@ export function DeepLearningLab() {
               <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div>
                   <p className="fine mb-2">Loss and accuracy per epoch</p>
-                  <div className="h-56 rounded-xl border border-white/10 bg-ink-950/40 p-2">
+                  <div className="h-56 rounded-xl border border-line bg-inset p-2">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={result.history}>
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                         <XAxis
                           dataKey="epoch"
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                         />
                         <YAxis
                           yAxisId="loss"
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                         />
                         <YAxis
                           yAxisId="accuracy"
                           orientation="right"
                           domain={[0, 1]}
-                          tick={{ fill: "#94a3b8", fontSize: 10 }}
-                          stroke="rgba(255,255,255,0.12)"
+                          tick={{ fill: "var(--c-chart-muted)", fontSize: 10 }}
+                          stroke="var(--c-chart-grid)"
                         />
                         <Tooltip
                           contentStyle={{
-                            background: "#0b1020",
+                            background: "var(--c-chart-surface)",
                             border: "1px solid rgba(255,255,255,0.12)",
                             borderRadius: 12,
                             fontSize: 12,
@@ -360,7 +360,7 @@ export function DeepLearningLab() {
                           type="monotone"
                           dataKey="loss"
                           name="loss"
-                          stroke="#8b7bff"
+                          stroke="var(--c-chart-violet)"
                           dot={false}
                           strokeWidth={2}
                         />
@@ -369,7 +369,7 @@ export function DeepLearningLab() {
                           type="monotone"
                           dataKey="accuracy"
                           name="accuracy"
-                          stroke="#38e8c8"
+                          stroke="var(--c-chart-accent)"
                           dot={false}
                           strokeWidth={2}
                         />
@@ -384,7 +384,7 @@ export function DeepLearningLab() {
 
                 <div>
                   <p className="fine mb-2">Decision boundary</p>
-                  <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-950">
+                  <div className="overflow-hidden rounded-xl border border-line bg-inset">
                     <svg
                       viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
                       className="h-auto w-full"
@@ -398,7 +398,7 @@ export function DeepLearningLab() {
                           y={cell.y}
                           width={cell.w}
                           height={cell.h}
-                          fill={cell.label === 1 ? "#8b7bff" : "#0ea88f"}
+                          fill={cell.label === 1 ? "var(--c-chart-violet)" : "var(--c-chart-accent)"}
                           opacity={0.12 + Math.abs(cell.p - 0.5) * 0.55}
                         />
                       ))}
@@ -408,7 +408,7 @@ export function DeepLearningLab() {
                           cx={mapX(point.x1)}
                           cy={mapY(point.x2)}
                           r={3.2}
-                          fill={point.label === 1 ? "#c7bcff" : "#7df3de"}
+                          fill={point.label === 1 ? "var(--c-chart-violet-soft)" : "var(--c-chart-accent-soft)"}
                           stroke="rgba(5,7,13,0.8)"
                           strokeWidth={0.7}
                         />
@@ -418,7 +418,7 @@ export function DeepLearningLab() {
                         cy={mapY(probe.x2)}
                         r={6}
                         fill="none"
-                        stroke="#f5b443"
+                        stroke="var(--c-chart-amber)"
                         strokeWidth={2}
                       />
                     </svg>
@@ -442,7 +442,7 @@ export function DeepLearningLab() {
                       step={0.01}
                       value={probe.x1}
                       onChange={(e) => setProbe((p) => ({ ...p, x1: Number(e.target.value) }))}
-                      className="w-full accent-[#f5b443]"
+                      className="w-full accent-amber"
                     />
                   </label>
                   <label className="grid gap-1">
@@ -454,7 +454,7 @@ export function DeepLearningLab() {
                       step={0.01}
                       value={probe.x2}
                       onChange={(e) => setProbe((p) => ({ ...p, x2: Number(e.target.value) }))}
-                      className="w-full accent-[#f5b443]"
+                      className="w-full accent-amber"
                     />
                   </label>
                   <div className="stat">
@@ -498,7 +498,7 @@ export function DeepLearningLab() {
 
 function LayerRow({ label, values, highlight }: { label: string; values: number[]; highlight?: boolean }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-ink-950/40 p-2">
+    <div className="rounded-lg border border-line bg-inset p-2">
       <p className="text-[11px] uppercase tracking-wide text-slate-500">{label}</p>
       <div className="mt-1 flex flex-wrap gap-1">
         {values.slice(0, 16).map((value, index) => (
@@ -506,7 +506,7 @@ function LayerRow({ label, values, highlight }: { label: string; values: number[
             key={index}
             className={cn(
               "rounded px-1.5 py-0.5 font-mono text-[11px]",
-              highlight ? "bg-accent/15 text-accent-soft" : "bg-white/5 text-slate-300",
+              highlight ? "bg-accent/15 text-accent-soft" : "bg-surface-hover text-slate-300",
             )}
           >
             {formatNumber(value, 2)}

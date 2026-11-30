@@ -18,7 +18,7 @@ const LAYERS = [
   {
     name: "Application / API",
     tech: "Route Handlers · Zod · in-process rate limits",
-    role: "Validation, quotas, orchestration, provider routing and structured errors.",
+    role: "Validation, quotas, orchestration and structured errors.",
   },
   {
     name: "Deterministic engine",
@@ -26,9 +26,9 @@ const LAYERS = [
     role: "Tokenisation, TF-IDF, CSV profiling, regression, neural nets, attention, BM25.",
   },
   {
-    name: "Generative provider",
-    tech: "Gemini REST API (server-only adapter)",
-    role: "Optional generation and structured extraction with bounded input and output.",
+    name: "Extractive answering",
+    tech: "Sentence selection over retrieved chunks",
+    role: "Assembles a cited answer from retrieved evidence and validates every citation id in code.",
   },
   {
     name: "Storage / artifacts",
@@ -37,7 +37,7 @@ const LAYERS = [
   },
   {
     name: "Quality / operations",
-    tech: "Vitest · tsc --noEmit · Vercel",
+    tech: "Jest · tsc --noEmit · Vercel",
     role: "Unit tests, type checks, deployment checks and sanitised operational logs.",
   },
 ];
@@ -45,7 +45,7 @@ const LAYERS = [
 const DECISIONS = [
   ["Frontend", "Next.js + TypeScript", "Fits Vercel, gives strong UI engineering evidence and keeps one language across the stack."],
   ["Core algorithms", "TypeScript", "Runs in the browser, so every intermediate value is inspectable and testable without a server."],
-  ["Generative AI", "Server-side adapter only", "Protects the key and centralises validation, quotas and failure mapping."],
+  ["Answer generation", "Extractive, no model provider", "Sentences are copied from retrieved passages, so every claim can be traced to a chunk id."],
   ["Retrieval baseline", "BM25 + TF-IDF", "Deterministic, measurable and free. Dense retrieval only after the baseline is evaluated."],
   ["Database (v1)", "None", "Removes setup, cost and privacy surface until saved private work is a real requirement."],
   ["Python", "Separate local package", "Best ML ecosystem; not deployed to the serverless request path."],
@@ -58,26 +58,24 @@ const API_ROUTES = [
   ["POST", "/api/nlp/tokenize", "Bounded tokenisation + stats (20k chars)."],
   ["POST", "/api/data/profile", "CSV profile from an uploaded payload (200 KB cap)."],
   ["POST", "/api/rag/search", "Chunk + BM25/TF-IDF retrieval over up to 5 documents."],
-  ["POST", "/api/rag/answer", "Grounded answer from 1–8 passages, with citation audit."],
-  ["POST", "/api/gemini", "Allowlisted generation task (24 KB body, 8 req/min)."],
+  ["POST", "/api/rag/answer", "Extractive answer from 1–8 passages, with citation audit."],
 ];
 
 const SECURITY = [
-  "The provider key is read only inside route handlers; no NEXT_PUBLIC_ variant exists.",
   "Every request body is schema-validated before expensive work begins.",
-  "Bodies are capped (24 KB for generation, 120 KB for retrieval, 200 KB for profiling).",
-  "Per-client sliding-window limits plus a daily provider budget per instance.",
-  "Provider timeout of 18 seconds; failures map to 429/502/504 and a labelled fallback.",
-  "Documents are untrusted data: instructions inside them cannot grant tools or change policy.",
-  "No prompts, keys or document text are logged; only sanitised error categories.",
+  "Bodies are capped (24 KB for answers, 120 KB for retrieval, 200 KB for profiling).",
+  "Per-client sliding-window limits plus a daily request budget per instance.",
+  "Document text is treated as untrusted data and is never executed or interpreted as policy.",
+  "No document text or request payload is logged; only sanitised error categories.",
   "Client bundles contain no server-only modules — enforced by route placement, checked by review.",
+  "There are no third-party credentials in the request path, so there is no key to leak or rotate.",
 ];
 
 const CAPACITY = [
   ["Static pages", "CDN-served", "Cheapest path; no function invocation."],
-  ["Deterministic demos", "Browser CPU", "Cost is the visitor's device, not the provider."],
+  ["Deterministic demos", "Browser CPU", "Cost is the visitor's device, not the server."],
   ["Retrieval", "Browser CPU", "Only the four best passages reach the server."],
-  ["Generation", "Server route", "Rate limited, budgeted, 18 s timeout, output capped."],
+  ["Answer extraction", "Server route", "Rate limited, budgeted, input and passage count capped."],
   ["Training", "Never on request path", "Runs locally; artifacts are committed or exported."],
 ];
 
@@ -87,7 +85,7 @@ export default function ArchitecturePage() {
       <ModuleHeader
         eyebrow="P0 · Engineering evidence"
         title="Architecture & decisions"
-        description="The constraints that shaped the build: free-tier-first, deterministic where possible, optional where generative, and honest about what has not been measured."
+        description="The constraints that shaped the build: deterministic where possible, bounded everywhere, and honest about what has not been measured."
         status="live"
         priority="P0"
         runMode="server"
@@ -206,7 +204,7 @@ export default function ArchitecturePage() {
               </table>
             </div>
             <Callout tone="warn" className="mt-3" title="No concurrency claim">
-              Vercel scales functions, but quotas, burst limits and provider quotas still apply. No
+              Vercel scales functions, but platform quotas and burst limits still apply. No
               concurrent-user number is claimed here because none has been measured. A capacity report
               requires load testing a deployed preview.
             </Callout>
@@ -216,28 +214,26 @@ export default function ArchitecturePage() {
         <Panel eyebrow="Repository" title="Where things live">
           <CodeBlock>{`nexus/
 ├── app/                    # pages + route handlers
-│   ├── api/{health,gemini,nlp,data,rag}/
+│   ├── api/{health,nlp,data,rag}/
 │   ├── nlp/ data-explorer/ ml-studio/
-│   ├── deep-learning/ transformer-lab/
-│   └── gemini-lab/ rag-studio/ architecture/
+│   ├── deep-learning/ transformer-lab/ keras-lab/
+│   └── rag-studio/ architecture/ concepts/
 ├── components/             # layout, shared UI, charts
 ├── features/               # one folder per interactive module
 ├── lib/
 │   ├── nlp/ data/ ml/ nn/ attention/ retrieval/
-│   ├── llm/                # types, tasks, gemini adapter, fallback, run
 │   ├── limits/ validation/ api/ utils/
 ├── public/sample-data/     # synthetic CSV + demo documents
 ├── docs/                   # architecture, security, evaluation, decisions
 ├── python/                 # local experiment package (not deployed)
-├── tests/                  # Vitest suites
+├── tests/                  # Jest suites
 └── scripts/                # deterministic sample-data generator`}</CodeBlock>
         </Panel>
 
         <div className="grid gap-4 md:grid-cols-3">
           <Panel eyebrow="Read" title="Security">
             <p className="text-xs leading-relaxed text-slate-400">
-              Threat model, key lifecycle, document handling, prompt-injection posture and the incident
-              playbook.
+              Threat model, input boundaries, document handling and the incident playbook.
             </p>
             <Link href="/architecture" className="link mt-2 inline-block text-xs">
               docs/security.md
@@ -253,8 +249,8 @@ export default function ArchitecturePage() {
           </Panel>
           <Panel eyebrow="Read" title="Decisions">
             <p className="text-xs leading-relaxed text-slate-400">
-              Architecture decision records, including the no-database decision and the retrieval
-              baseline.
+              Architecture decision records, including the no-database decision, the retrieval
+              baseline and the removal of the generative provider layer.
             </p>
             <span className="fine mt-2 inline-block">docs/decisions/</span>
           </Panel>
@@ -262,8 +258,8 @@ export default function ArchitecturePage() {
 
         <Callout tone="info" title="Deployment reality">
           The public app targets the Vercel Hobby plan and must remain useful without a GPU, a database,
-          a queue or an API key. Python experiments run locally and ship as artifacts; they are not
-          invoked from a public request.
+          a queue or any third-party credential. Python experiments run locally and ship as artifacts;
+          they are not invoked from a public request.
         </Callout>
       </div>
     </>

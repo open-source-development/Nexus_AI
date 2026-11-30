@@ -23,7 +23,7 @@ a single test runs. A pure-JS runner keeps the suite executable everywhere.
 | `tests/data.test.ts` | CSV parsing, profiling | Quoted commas, escaped quotes and embedded newlines parse correctly; delimiter detection; row padding; type inference; quartiles; filters; numeric sort order. |
 | `tests/ml.test.ts` | Metrics, splits, learners | R² of a perfect prediction is 1; confusion matrix counts; threshold movement trades precision for recall; splits are seed-deterministic; stratified split preserves class balance; linear regression recovers `y = 3x + 2`; logistic regression separates clusters; k-NN classifies correctly. |
 | `tests/models.test.ts` | MLP, attention | Softmax sums to 1 and survives `-Infinity`; causal masking zeroes future positions; seeded projections are reproducible; the MLP reduces loss and exceeds 90% accuracy on separable data; parameter counts match the architecture. |
-| `tests/retrieval.test.ts` | Chunking, BM25, citations | Chunk offsets are ordered; BM25 ranks the matching document first; an unrelated query returns nothing; invented citation ids are stripped while valid ids survive. |
+| `tests/retrieval.test.ts` | Chunking, BM25, citations, grounded answers | Chunk offsets are ordered; BM25 ranks the matching document first; an unrelated query returns nothing; invented citation ids are stripped while valid ids survive; the extractive answer cites the passage it copied from and abstains when no passage shares vocabulary with the question. |
 | `tests/limits.test.ts` | Rate limiting | The Nth request inside a window is allowed and the N+1th is blocked; windows are per key; expired hits are released. |
 
 ## Deliberate gaps
@@ -33,5 +33,5 @@ a single test runs. A pure-JS runner keeps the suite executable everywhere.
   included yet.
 - No load or concurrency testing, so no capacity numbers are claimed.
 - No property-based testing for the CSV parser beyond the hand-written edge cases above.
-- The Python package has a small `unittest` suite; the scientific stack is optional and not
-  exercised in CI.
+- The Python package has a small `unittest` suite that runs on the standard library alone; the
+  scientific stack is optional and not exercised in CI.

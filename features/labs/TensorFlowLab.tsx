@@ -179,13 +179,13 @@ export function TensorFlowLab() {
               <div className="grid gap-3 md:grid-cols-2">
                 <div>
                   <p className="label">Input A</p>
-                  <pre className="scroll-area rounded-xl border border-white/10 bg-ink-950/40 p-3 font-mono text-xs text-slate-300">
+                  <pre className="scroll-area rounded-xl border border-line bg-inset p-3 font-mono text-xs text-slate-300">
                     {matrixText("a" in tensors ? tensors.a : A)}
                   </pre>
                 </div>
                 <div>
                   <p className="label">Output</p>
-                  <pre className="scroll-area rounded-xl border border-white/10 bg-ink-950/40 p-3 font-mono text-xs text-slate-300">
+                  <pre className="scroll-area rounded-xl border border-line bg-inset p-3 font-mono text-xs text-slate-300">
                     {matrixText(result.output)}
                   </pre>
                 </div>

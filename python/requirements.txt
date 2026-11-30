@@ -1,3 +1,10 @@
+# Optional scientific stack for the local experiment scripts.
+#
+# The test suite runs on the standard library alone:
+#
+#     python -m unittest discover -s tests
+#
+# so none of this is required to verify the package.
+
 numpy>=1.26
 scikit-learn>=1.3
-pytest>=8.0

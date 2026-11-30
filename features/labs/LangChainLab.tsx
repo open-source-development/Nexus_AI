@@ -115,7 +115,7 @@ export function LangChainLab() {
                 <p className="label">Retrieved context ({run.retrieved.length})</p>
                 <div className="grid gap-2">
                   {run.retrieved.map((entry) => (
-                    <div key={entry.title} className="rounded-xl border border-white/10 bg-ink-950/40 p-3">
+                    <div key={entry.title} className="rounded-xl border border-line bg-inset p-3">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-medium text-slate-200">{entry.title}</p>
                         <span className="chip">score {formatNumber(entry.score, 3)}</span>
@@ -128,7 +128,7 @@ export function LangChainLab() {
 
               <div>
                 <p className="label">Final prompt</p>
-                <pre className="scroll-area rounded-xl border border-white/10 bg-ink-950/40 p-3 font-mono text-xs text-slate-300">
+                <pre className="scroll-area rounded-xl border border-line bg-inset p-3 font-mono text-xs text-slate-300">
                   {run.prompt}
                 </pre>
               </div>
@@ -141,7 +141,7 @@ export function LangChainLab() {
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-10 text-center">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface px-4 py-10 text-center">
               <p className="text-sm font-medium text-slate-300">No chain executed yet</p>
               <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
                 Enter a question and press “Run chain”. The retriever, prompt and output are shown step by step.

@@ -33,7 +33,7 @@ export function Panel({
         </div>
       ) : null}
       <div className={cn("p-4 sm:p-5", bodyClassName)}>{children}</div>
-      {footer ? <div className="border-t border-white/10 px-4 py-3 sm:px-5">{footer}</div> : null}
+      {footer ? <div className="border-t border-line px-4 py-3 sm:px-5">{footer}</div> : null}
     </section>
   );
 }
@@ -105,7 +105,7 @@ export function Callout({
     <div
       className={cn(
         "rounded-xl border px-3.5 py-3 text-sm",
-        tone === "info" && "border-white/10 bg-white/[0.03] text-slate-300",
+        tone === "info" && "border-line bg-surface text-slate-300",
         tone === "ok" && "border-emerald-400/25 bg-emerald-400/[0.07] text-emerald-100",
         tone === "warn" && "border-amber/30 bg-amber/[0.08] text-amber-100",
         tone === "danger" && "border-rose-400/30 bg-rose-400/[0.08] text-rose-100",
@@ -129,7 +129,7 @@ export function Callout({
 
 export function EmptyState({ title, body }: { title: string; body?: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-8 text-center">
+    <div className="rounded-xl border border-dashed border-line-strong bg-surface px-4 py-8 text-center">
       <p className="text-sm font-medium text-slate-300">{title}</p>
       {body ? <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">{body}</p> : null}
     </div>
@@ -140,7 +140,7 @@ export function CodeBlock({ children, className }: { children: ReactNode; classN
   return (
     <pre
       className={cn(
-        "scroll-area max-h-80 overflow-auto rounded-xl border border-white/10 bg-ink-950/80 p-3 font-mono text-xs leading-relaxed text-slate-300",
+        "scroll-area max-h-80 overflow-auto rounded-xl border border-line bg-code p-3 font-mono text-xs leading-relaxed text-slate-300",
         className,
       )}
     >

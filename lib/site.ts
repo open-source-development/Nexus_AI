@@ -11,6 +11,23 @@ export type NavItem = {
   runMode: "browser" | "server" | "hybrid";
 };
 
+/**
+ * Top-level navigation groups.
+ *
+ * The lab has more modules than a single horizontal bar can hold without
+ * cramping, so the header groups them into four task-shaped menus. Each group
+ * is a set of related capabilities rather than an arbitrary split.
+ */
+export type NavGroupId = "learn" | "analyse" | "build" | "ship";
+
+export type NavGroup = {
+  id: NavGroupId;
+  label: string;
+  tagline: string;
+  /** Module hrefs, in display order. */
+  hrefs: string[];
+};
+
 export const MODULES: NavItem[] = [
   {
     href: "/nlp",
@@ -134,22 +151,11 @@ export const MODULES: NavItem[] = [
     runMode: "browser",
   },
   {
-    href: "/ai-lab",
-    label: "Use AI",
-    short: "AI",
-    description:
-      "Server-side generation with an allowlisted task registry, schema validation, quotas and a deterministic fallback. Optional provider, clearly labelled.",
-    icon: "Sparkles",
-    status: "experimental",
-    priority: "P1",
-    runMode: "hybrid",
-  },
-  {
     href: "/rag-studio",
     label: "RAG Studio",
     short: "RAG",
     description:
-      "Chunk documents, retrieve with BM25 + TF-IDF, then synthesise a cited answer that is validated against source IDs.",
+      "Chunk documents, retrieve with BM25 + TF-IDF, then extract a cited answer whose ids are validated against the retrieved chunks.",
     icon: "FileSearch",
     status: "experimental",
     priority: "P1",
@@ -179,13 +185,49 @@ export const MODULES: NavItem[] = [
   },
 ];
 
+/**
+ * Header menu structure.
+ *
+ * Every module appears exactly once, so the grouped header and the full
+ * dashboard grid stay in sync.
+ */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "learn",
+    label: "Learn",
+    tagline: "Fundamentals and reference",
+    hrefs: ["/concepts", "/architecture"],
+  },
+  {
+    id: "analyse",
+    label: "Analyse",
+    tagline: "Text and tabular data",
+    hrefs: ["/nlp", "/data-explorer", "/ml-studio"],
+  },
+  {
+    id: "build",
+    label: "Build",
+    tagline: "Networks and attention",
+    hrefs: ["/deep-learning", "/keras-lab", "/tensorflow-lab", "/transformer-lab"],
+  },
+  {
+    id: "ship",
+    label: "Ship",
+    tagline: "Agents and retrieval",
+    hrefs: ["/ai-agents", "/agentic-ai", "/langchain-lab", "/langgraph-lab", "/rag-studio"],
+  },
+];
+
 export const SITE = {
   name: "NEXUS AI",
   tagline: "Modular AI research laboratory",
   description:
-    "A free-tier-conscious AI laboratory: deterministic NLP and data tools, classical ML, neural-network and attention internals, plus an optional grounded Gemini layer.",
+    "A modular AI laboratory: deterministic NLP and data tools, classical ML, neural-network and attention internals, agent scaffolding and lexical retrieval — every result computed and inspectable.",
   version: "3.0.0",
   repo: "https://github.com/",
+  /** Shown in the universal footer credit strip. */
+  author: "SandeepLohani",
+  contactEmail: "osdev.admin@gmail.com",
 };
 
 export const PILLARS = [
@@ -198,11 +240,11 @@ export const PILLARS = [
     body: "Every experiment is seeded, every split is explicit, and every metric is computed from the same data you can inspect in the UI.",
   },
   {
-    title: "Graceful without a provider",
-    body: "Generative features are optional. Remove the API key and the lab still works — the fallback is labelled, not disguised as a model answer.",
+    title: "Honest about its limits",
+    body: "A citation proves a passage exists, not that the claim is correct. A seeded projection demonstrates a mechanism, not a trained model. Every lab labels which is which.",
   },
   {
     title: "Bounded and observable",
-    body: "Inputs are size-limited, server routes are rate-limited, timeouts are enforced and failures map to explainable states.",
+    body: "Inputs are size-limited, server routes are rate-limited, budgets are enforced and failures map to explainable states.",
   },
 ];

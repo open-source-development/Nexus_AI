@@ -12,6 +12,8 @@ How NEXUS AI measures itself, and what it deliberately refuses to measure.
 
 ## Answer quality
 
+- The answer step is **extractive**: sentences are copied from the retrieved passages, so the
+  text of the answer is by construction present in the evidence.
 - Grounding check: every displayed citation must resolve to a retrieved chunk id.
 - Invalid citations are stripped and surfaced; the answer never renders an unverified citation.
 - Semantic quality beyond grounding (factual accuracy, faithfulness) is **not** measured in this
@@ -28,4 +30,6 @@ How NEXUS AI measures itself, and what it deliberately refuses to measure.
 
 - Synthetic datasets are used for interactive demos; they cannot stand in for real measurements.
 - The from-scratch transformer and neural demos use seeded random projections, labelled as such.
+- The extractive answer step is lexical, so a synonym the retriever has never seen can cause a
+  correct answer to be missed. Abstention is reported rather than papered over.
 - No production traffic, no latency at scale, no cost-per-user claims are recorded yet.

@@ -2,7 +2,7 @@
  * Deterministic, Unicode-aware text utilities.
  *
  * Everything here is pure and framework-free so the same code powers the
- * browser playground, the API routes and the Vitest suite.
+ * browser playground, the API routes and the Jest suite.
  */
 
 export const STOPWORDS: ReadonlySet<string> = new Set([

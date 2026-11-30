@@ -18,29 +18,26 @@ type Document = {
 
 type AnswerResult = {
   answer: string;
-  provider: "gemini" | "deterministic";
-  model: string;
-  status: "success" | "fallback";
+  method: "extractive";
+  status: "success" | "abstained";
   note?: string;
   citations: string[];
   invalidCitations: string[];
   citationOk: boolean;
   latencyMs?: number;
-  usage?: { inputTokens?: number; outputTokens?: number };
 };
 
 const SAMPLE_DOCS = [
   { id: "doc-architecture", title: "nexus-architecture.md" },
-  { id: "doc-policy", title: "gemini-policy.md" },
   { id: "doc-evaluation", title: "evaluation-plan.md" },
 ];
 
 const SUGGESTED_QUESTIONS = [
-  "How does the server behave when the API key is missing?",
   "Which retrieval metrics are reported?",
+  "How is leakage prevented during training?",
   "Does version one use a database?",
-  "What happens when the provider quota is exhausted?",
-  "How is leakage prevented during model training?",
+  "How are citations validated?",
+  "What is the sample size of the evaluation set?",
 ];
 
 const MAX_UPLOAD_BYTES = 120_000;
@@ -233,7 +230,7 @@ export function RagStudio() {
                 key={doc.id}
                 className={cn(
                   "flex items-start gap-2 rounded-lg border px-2.5 py-2",
-                  doc.active ? "border-white/10 bg-ink-950/40" : "border-white/5 bg-transparent opacity-60",
+                  doc.active ? "border-line bg-inset" : "border-line-soft bg-transparent opacity-60",
                 )}
               >
                 <input
@@ -246,7 +243,7 @@ export function RagStudio() {
                       ),
                     )
                   }
-                  className="mt-1 h-3.5 w-3.5 accent-[#38e8c8]"
+                  className="mt-1 h-3.5 w-3.5 accent-accent"
                   aria-label={`Include ${doc.title}`}
                 />
                 <div className="min-w-0 flex-1">
@@ -292,7 +289,7 @@ export function RagStudio() {
                 setChunkSize(Number(e.target.value));
                 setRetrieved(null);
               }}
-              className="w-full accent-[#38e8c8]"
+              className="w-full accent-accent"
             />
           </label>
           <label className="mt-2 grid gap-1">
@@ -307,7 +304,7 @@ export function RagStudio() {
                 setOverlap(Number(e.target.value));
                 setRetrieved(null);
               }}
-              className="w-full accent-[#38e8c8]"
+              className="w-full accent-accent"
             />
           </label>
           <p className="fine mt-2">
@@ -372,7 +369,7 @@ export function RagStudio() {
                   setTopK(Number(e.target.value));
                   setRetrieved(null);
                 }}
-                className="mt-2 w-full accent-[#38e8c8]"
+                className="mt-2 w-full accent-accent"
               />
             </div>
           </div>
@@ -407,7 +404,7 @@ export function RagStudio() {
             retrieved && retrieved.length > 0 ? (
               <button type="button" className="btn btn-sm" onClick={generateAnswer} disabled={answerLoading}>
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                {answerLoading ? "Synthesising…" : "Grounded answer"}
+                {answerLoading ? "Extracting…" : "Grounded answer"}
               </button>
             ) : null
           }
@@ -415,7 +412,7 @@ export function RagStudio() {
           {!retrieved ? (
             <EmptyState
               title="Ask a question to retrieve evidence"
-              body="Retrieval runs entirely in your browser. The optional answer step sends only the top passages to the server route — never the whole corpus."
+              body="Retrieval runs entirely in your browser. The answer step sends only the top passages to the server route — never the whole corpus."
             />
           ) : null}
 
@@ -428,7 +425,7 @@ export function RagStudio() {
 
           <div className="grid gap-2.5">
             {(retrieved ?? []).map((entry, position) => (
-              <div key={entry.chunk.id} className="rounded-xl border border-white/10 bg-ink-950/40 p-3">
+              <div key={entry.chunk.id} className="rounded-xl border border-line bg-inset p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="chip chip-accent font-mono">S{position + 1}</span>
@@ -437,7 +434,7 @@ export function RagStudio() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="fine">score {formatNumber(entry.score, 3)}</span>
-                    <span className="h-1.5 w-16 overflow-hidden rounded-full bg-white/5">
+                    <span className="h-1.5 w-16 overflow-hidden rounded-full bg-surface-hover">
                       <span
                         className="block h-full rounded-full bg-gradient-to-r from-accent to-violet"
                         style={{ width: `${Math.max(3, Math.min(100, entry.score * 100))}%` }}
@@ -476,21 +473,17 @@ export function RagStudio() {
           <Panel
             eyebrow="Synthesis"
             title="Grounded answer"
-            actions={
-              <span className={cn("chip", answer.provider === "gemini" ? "chip-accent" : "chip-violet")}>
-                {answer.provider === "gemini" ? answer.model : "deterministic fallback"}
-              </span>
-            }
+            actions={<span className="chip chip-violet">extractive</span>}
           >
-            <div className="whitespace-pre-wrap rounded-xl border border-white/10 bg-ink-950/60 p-4 text-sm leading-relaxed text-slate-200">
+            <div className="whitespace-pre-wrap rounded-xl border border-line bg-inset-strong p-4 text-sm leading-relaxed text-slate-200">
               {answer.answer}
             </div>
 
             {answer.note ? (
               <Callout
-                tone={answer.status === "fallback" ? "warn" : "info"}
+                tone={answer.status === "abstained" ? "warn" : "info"}
                 className="mt-3"
-                title={answer.status === "fallback" ? "Fallback output" : "Provenance"}
+                title={answer.status === "abstained" ? "The answer step abstained" : "Provenance"}
               >
                 {answer.note}
               </Callout>
@@ -523,20 +516,20 @@ export function RagStudio() {
         ) : null}
 
         <Callout tone="info" title="Why the lexical baseline comes first">
-          BM25 and TF-IDF are measurable without a provider, cheap to run and easy to explain. If
-          retrieval fails here, a better generator cannot fix it. Dense embeddings, reranking and
-          knowledge graphs are P2 extensions, not prerequisites for an honest first release.
+          BM25 and TF-IDF are measurable, cheap to run and easy to explain. If retrieval fails here,
+          no better generator can fix it. Dense embeddings, reranking and knowledge graphs are P2
+          extensions, not prerequisites for an honest first release.
         </Callout>
 
         <div className="grid gap-2 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+          <div className="rounded-xl border border-line bg-surface p-3">
             <p className="eyebrow">Scoring detail</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               BM25 uses k₁ = 1.5 and b = 0.75. The hybrid score min-max normalises BM25 and cosine
               similarity, then weights them 0.7 / 0.3. Scores are relative, not probabilities.
             </p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+          <div className="rounded-xl border border-line bg-surface p-3">
             <p className="eyebrow">Bounded by design</p>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
               Five documents, 120 KB each, 40 chunks per document and eight passages per answer call.

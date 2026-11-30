@@ -239,7 +239,7 @@ export function AgentLab({ mode = "agentic" }: { mode?: "agentic" | "agents" }) 
           {trace.length ? (
             <div className="grid gap-3">
               {trace.map((entry) => (
-                <div key={entry.step} className="rounded-xl border border-white/10 bg-ink-950/40 p-3">
+                <div key={entry.step} className="rounded-xl border border-line bg-inset p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="chip chip-accent">step {entry.step}</span>
                     <span className="chip">{entry.action}</span>
@@ -257,7 +257,7 @@ export function AgentLab({ mode = "agentic" }: { mode?: "agentic" | "agents" }) 
               ) : null}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-10 text-center">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface px-4 py-10 text-center">
               <p className="text-sm font-medium text-slate-300">No agent run yet</p>
               <p className="mx-auto mt-1 max-w-md text-xs text-slate-500">
                 Give the agent an instruction and press “Run agent” to see the plan, tool call and observation.
