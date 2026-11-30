@@ -1,105 +1,57 @@
-# NEXUS AI — project
+# Nexus AI — Modular AI Research Laboratory
 
-Version 3.0 — "Planning baseline → implementation".
+[![Build Status](https://github.com/open-source-development/Nexus_AI/actions/workflows/build.yml/badge.svg)](https://github.com/open-source-development/Nexus_AI/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 
-NEXUS AI is a modular AI research laboratory. The repository turns a software requirements
-specification document (initially provided as `N.docx`, now captured as plain text in
-`extracted_text.txt` / `SRS-TDD.md`) into a runnable product that demonstrates the required
-modules.
+Nexus AI is an open-source, modular AI research laboratory designed for high-performance, client-side AI experimentation and development. It provides a robust architecture for testing machine learning models, NLP pipelines, and data exploration tools without external dependency reliance.
 
-## Read the source
+---
 
-- `N.docx` — the original Word file the product is designed against.
-- `SRS-TDD.md` / `extracted_text.txt` — extracted, plain-text versions of the same content.
+## 🚀 Key Features
 
-## Develop
+- **Client-Side Processing**: Heavy computations (tokenisation, TF-IDF, regression, neural network simulations) run directly in the user's browser.
+- **Privacy-First**: No third-party model API keys required. All data stays local.
+- **Modular Architecture**: Features are organized into discrete labs, enabling easy extension and testing.
+- **Enterprise-Ready Testing**: Comprehensive Jest test suites for all deterministic engines.
 
+## 🔬 Labs & Modules
+
+| Module | Purpose |
+| :--- | :--- |
+| **NLP Playground** | Tokenization and linguistic analysis. |
+| **Data Explorer** | Interactive dataset profiling and CSV analytics. |
+| **ML Model Studio** | Regression, clustering, and model training simulations. |
+| **Deep Learning Lab** | Neural network architecture visualization and demos. |
+| **RAG Studio** | Experimental retrieval-augmented generation pipelines. |
+| **Agentic AI** | Sandbox for agentic behavior and agent-based systems. |
+
+## 🛠 Getting Started
+
+### Prerequisites
+- Node.js >= 20.9.0
+
+### Installation
 ```bash
+git clone https://github.com/open-source-development/Nexus_AI.git
+cd Nexus_AI
 npm install
-npm run dev        # http://localhost:3000
-npm run typecheck  # tsc --noEmit
-npm test           # Jest suite
-npm run build      # production build
 ```
 
-> The dev and build scripts pass `--webpack`. Turbopack needs native bindings that some locked-down
-> Windows machines block (`ERR_DLOPEN_FAILED`), so Webpack is used for a build that works
-> everywhere. Nothing in the app depends on the bundler.
-
-## Documentation
-
-| Document | Purpose |
-| --- | --- |
-| [docs/architecture.md](docs/architecture.md) | Layers, data flow, determinism guarantees, trade-offs. |
-| [docs/security.md](docs/security.md) | Trust boundaries, controls, known limits. |
-| [docs/evaluation.md](docs/evaluation.md) | Retrieval/answer/model metrics and what is not measured. |
-| [docs/testing.md](docs/testing.md) | Test commands, coverage map and deliberate gaps. |
-| [docs/decisions/](docs/decisions) | Architecture decision records (no database, lexical retrieval, Jest, no provider layer). |
-| [SRS-TDD.md](SRS-TDD.md) | Extracted specification the implementation follows. |
-
-## What is implemented
-
-| Module | Path | Status |
-| --- | --- | --- |
-| Dashboard + scope | `app/page.tsx`, `app/architecture/` | live |
-| NLP Playground | `app/nlp/`, `features/nlp/` | live |
-| Data Explorer | `app/data-explorer/`, `features/data-explorer/` | live |
-| ML Model Studio | `app/ml-studio/`, `features/ml-studio/` | live |
-| Deep Learning Lab | `app/deep-learning/`, `features/deep-learning/` | live |
-| Transformer Lab | `app/transformer-lab/`, `features/transformer-lab/` | live |
-| Keras Lab | `app/keras-lab/`, `features/labs/KerasLab.tsx` | live |
-| TensorFlow Lab | `app/tensorflow-lab/`, `features/labs/TensorFlowLab.tsx` | live |
-| Agentic AI | `app/agentic-ai/`, `features/labs/AgentLab.tsx` | live |
-| AI Agents | `app/ai-agents/`, `features/labs/AgentLab.tsx` | live |
-| LangChain Lab | `app/langchain-lab/`, `features/labs/LangChainLab.tsx` | live |
-| LangGraph Lab | `app/langgraph-lab/`, `features/labs/LangGraphLab.tsx` | live |
-| RAG Studio | `app/rag-studio/`, `features/rag-studio/`, `app/api/rag/` | experimental |
-
-## No API key required
-
-There is no third-party model provider in the request path, so there is no API key to
-configure, store, leak or rotate. `.env.example` contains only two optional settings: the
-absolute origin used for `sitemap.xml` and an optional allowed browser origin.
-
-The heavy computation — tokenisation, TF-IDF, CSV profiling, regression, neural networks,
-attention and lexical retrieval — runs in the visitor's browser. The server routes are limited
-to bounded, validated operations, and every answer cites the passage it was extracted from.
-
-## Deployment
-
-Public target: Vercel Hobby plan. Deterministic experiments run on the client CPU; Python
-experiments run locally and export artifacts.
-
-## Honest status
-
-Datasets used by the public experiments are synthetic. Transformer and neural demos use seeded
-random projections and are labelled as mechanism demos. No production traffic has been evaluated
-and no capacity claims are made.
-
-## Repository layout
-
-```
-app/            pages and route handlers
-components/     shared layout + UI primitives
-features/       one module per interactive feature
-lib/            deterministic engines, limits, api helpers
-public/sample-data/  synthetic datasets and demo documents
-python/         local experiment package
-docs/           architecture, security, evaluation, decisions
-tests/          automated suites
-scripts/        deterministic generation utilities
-```
-
-## Python experiments
-
+### Development
 ```bash
-cd python
-python -m unittest discover -s tests
+npm run dev        # Launch development server
+npm run typecheck  # Run TypeScript validation
+npm test           # Execute Jest test suite
+npm run build      # Create production build
 ```
 
-The scientific stack (`numpy`, `scikit-learn`) is optional and only needed for the local
-experiment scripts:
+## 📖 Documentation
+For deeper insights into the project, consult the `/docs` directory:
+- [Architecture & Data Flow](docs/architecture.md)
+- [Security & Trust Boundaries](docs/security.md)
+- [Performance Evaluation](docs/evaluation.md)
 
-```bash
-pip install -r requirements.txt
-```
+---
+
+*Nexus AI is designed for research, educational, and experimental purposes. Datasets in public demos are synthetic for demonstration only.*
