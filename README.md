@@ -1,6 +1,6 @@
 # Nexus AI — Modular AI Research Laboratory
 
-[![Build Status](https://github.com/open-source-development/Nexus_AI/actions/workflows/build.yml/badge.svg)](https://github.com/open-source-development/Nexus_AI/actions)
+[![Build Status](https://github.com/open-source-development/nexus-ai-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/open-source-development/nexus-ai-playground/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
