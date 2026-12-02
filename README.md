@@ -24,7 +24,7 @@ Nexus AI is an **enterprise-grade, open-source AI research laboratory** built fo
 
 ## 🖥 Live Demo
 
-**🌐 [https://nexus-ai.vercel.app](https://nexus-ai.vercel.app)** — Deployed on Vercel Hobby plan
+**🌐 [https://nexus-ai-playground.vercel.app](https://nexus-ai-playground.vercel.app)** — Deployed on Vercel Hobby plan
 
 ---
 
